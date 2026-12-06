@@ -2,18 +2,18 @@
   "use strict";
 
   var cfg = window.NEXUS_CONFIG || {
-    version: "1.6.1-beta",
+    version: "1.6.2-beta",
     channel: "beta",
-    fileName: "NEXUS-Setup-1.6.1-beta.exe",
+    fileName: "NEXUS-Setup-1.6.2-beta.exe",
     fileSize: "~635 MB",
     requirementsShort: "Windows 10 / 11 (64-bit)",
     releaseDate: "2026",
-    downloadUrl: "https://github.com/eliasmds/nexus-desktop/releases/download/v1.6.1-beta/NEXUS-Setup-1.6.1-beta.exe",
+    downloadUrl: "https://github.com/eliasmds/nexus-desktop/releases/download/v1.6.2-beta/NEXUS-Setup-1.6.2-beta.exe",
     githubRepoUrl: "https://github.com/eliasmds/nexus-desktop",
     releasesUrl: "https://github.com/eliasmds/nexus-desktop/releases",
     issuesUrl: "https://github.com/eliasmds/nexus-desktop/issues/new",
     siteUrl: "https://eliasmds.github.io/nexus-desktop/",
-    feedbackEndpoint: "https://formsubmit.co/eliassilvam@gmail.com"
+    feedbackEndpoint: "https://formsubmit.co/721654125199b3b84f2238992d0ec9ca"
   };
 
   /* ------------------------------------------------------------------
@@ -24,7 +24,7 @@
   }
 
   function hydrateConfigBindings() {
-    var version = cfg.version || "1.6.1-beta";
+    var version = cfg.version || "1.6.2-beta";
     var versionPill = version.indexOf("v") === 0 ? version : "v" + version;
 
     document.querySelectorAll('[data-config="version-pill"]').forEach(function (el) {
@@ -34,7 +34,7 @@
       el.textContent = versionPill;
     });
     document.querySelectorAll('[data-config="file-name"]').forEach(function (el) {
-      el.textContent = cfg.fileName || "NEXUS-Setup-1.6.1-beta.exe";
+      el.textContent = cfg.fileName || "NEXUS-Setup-1.6.2-beta.exe";
     });
     document.querySelectorAll('[data-config="file-size"]').forEach(function (el) {
       el.textContent = cfg.fileSize || "~635 MB";
@@ -198,7 +198,7 @@
       if (isValidDownloadUrl(url)) {
         var link = document.createElement("a");
         link.href = url;
-        link.setAttribute("download", cfg.fileName || "NEXUS-Setup-1.6.1-beta.exe");
+        link.setAttribute("download", cfg.fileName || "NEXUS-Setup-1.6.2-beta.exe");
         link.rel = "noopener noreferrer";
         document.body.appendChild(link);
         link.click();
@@ -669,7 +669,7 @@
           : "https://github.com/eliasmds/nexus-desktop/issues/new";
         var tipo = getSelectedType();
         var title = titleInput ? titleInput.value.trim() : "";
-        var ver = versionInput ? versionInput.value.trim() : "v1.6.1-beta";
+        var ver = versionInput ? versionInput.value.trim() : "v1.6.2-beta";
         var msg = messageInput ? messageInput.value.trim() : "";
         var selectedFile = fileInput && fileInput.files && fileInput.files[0];
 
