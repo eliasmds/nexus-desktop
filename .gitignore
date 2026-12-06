@@ -1,0 +1,11 @@
+# Binários pesados devem ser publicados apenas em GitHub Releases (nunca na branch main)
+*.exe
+*.msi
+*.zip
+*.7z
+
+# Arquivos temporários do sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

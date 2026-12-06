@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS Desktop (Beta) — Assistente Pessoal para Windows</title>
+  <meta
+    name="description"
+    content="Conheça o NEXUS Desktop v1.6.1-beta: assistente pessoal para Windows 10 e 11 em formato Dynamic Island, com Whisper small offline incluso no instalador, voz natural PT-BR, IA local (CUDA/Vulkan) ou na nuvem e diagnóstico seguro Beta."
+  />
+  <meta property="og:title" content="NEXUS Desktop (Beta) — Assistente Pessoal para Windows" />
+  <meta
+    property="og:description"
+    content="Dynamic Island para Windows com Whisper offline embutido, voz em português, IA flexível (Local com Vulkan/CUDA, Nuvem com fallback ou Clássico 0% GPU) e rotinas em 1 clique."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/img/nexus-bot-avatar.jpg" />
+  <meta name="theme-color" content="#070a11" />
+
+  <link rel="icon" href="assets/img/nexus.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script src="js/download-config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="grid-pattern"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#topo" class="brand" aria-label="NEXUS Desktop — Início">
+        <img src="assets/img/nexus-island-128.png" alt="Logotipo NEXUS" />
+        <span>NEXUS</span>
+        <span class="version-pill" data-config="version-pill">v1.6.1-beta</span>
+        <span class="beta-pill">BETA</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#conceito">Conceito</a>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#ia">IA Flexível</a>
+        <a href="#tutorial">Como Configurar</a>
+        <a href="#comandos">Comandos</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          id="themeToggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Alternar tema claro ou escuro"
+          title="Alternar tema (Escuro Moderno / Claro Suave)"
+        >
+          🌙
+        </button>
+        <button class="btn btn-primary btn-sm nav-download-btn" type="button" data-download-trigger>
+          ⬇ Baixar Beta
+        </button>
+        <button
+          id="menuToggle"
+          class="icon-btn menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          aria-label="Abrir menu"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileMenu" class="mobile-menu" aria-label="Menu móvel">
+    <a href="#conceito">Conceito</a>
+    <a href="#funcionalidades">Funcionalidades</a>
+    <a href="#ia">IA Flexível</a>
+    <a href="#tutorial">Como Configurar</a>
+    <a href="#comandos">Comandos</a>
+    <a href="#feedback">Feedback</a>
+    <a href="#faq">FAQ</a>
+    <button class="btn btn-primary" type="button" data-download-trigger>⬇ Baixar NEXUS Beta para Windows</button>
+  </nav>
+
+  <main id="topo">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>FASE BETA PÚBLICA • Windows 10 &amp; 11 • Standalone • <span data-config="version-pill">v1.6.1-beta</span></span>
+          </div>
+          <h1>
+            Seu Assistente Pessoal na
+            <span class="gradient-text">Barra Superior do Windows.</span>
+          </h1>
+          <p class="hero-subtitle">
+            O NEXUS transforma o topo da sua tela em uma <strong>Dynamic Island inteligente</strong>: fale por voz em português
+            com o <strong>Whisper <code>small</code> offline já embutido no instalador</strong>, escolha entre IA Local
+            (NVIDIA CUDA + Vulkan automático para AMD/Intel), IA na Nuvem com fallback ou Modo Clássico com <strong>0% de uso da GPU</strong>.
+          </p>
+
+          <div class="hero-ctas">
+            <button class="btn btn-primary btn-lg" type="button" data-download-trigger>
+              ⬇ Baixar NEXUS Beta (<span data-config="version-label">v1.6.1-beta</span>)
+            </button>
+            <a class="btn btn-secondary btn-lg" href="#tutorial">
+              📘 Ver Tutorial de Uso
+            </a>
+            <a class="btn btn-secondary btn-sm" href="#feedback">
+              🧪 Enviar Feedback
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <div class="trust-item">
+              <span class="trust-badge">🔐</span>
+              <span>Segredos protegidos com Windows DPAPI</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-badge">🎙</span>
+              <span>Whisper small offline já incluso no setup</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-badge">⚡</span>
+              <span>0% GPU no Clássico • Vulkan auto AMD/Intel</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-badge">🧪</span>
+              <span>Diagnóstico seguro Beta em 1 clique</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Dynamic Island Preview -->
+        <div class="island-stage" aria-label="Simulador interativo da Dynamic Island do NEXUS">
+          <div class="win-topbar">
+            <div class="win-dots"><span></span><span></span><span></span></div>
+            <span>Prévia Interativa • NEXUS <span data-config="version-pill">v1.6.1-beta</span> • Windows 11</span>
+            <button id="toggleIslandBtn" class="pill-action-btn" type="button">Recolher</button>
+          </div>
+
+          <div class="island-wrapper">
+            <div class="island-pill">
+              <img class="island-pill-avatar" src="assets/img/nexus-island-128.png" alt="Ícone NEXUS" />
+              <div class="island-pill-status">
+                <span id="pillTitle" class="island-pill-title">NEXUS Pronto • Ctrl + Alt + N</span>
+                <span id="pillSub" class="island-pill-sub">24°C Ensolarado • GPU 32°C • 2 e-mails</span>
+              </div>
+              <div id="islandWave" class="island-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <button id="simulateVoiceBtn" class="pill-action-btn" type="button">
+                🎙 Simular Voz
+              </button>
+            </div>
+
+            <div id="islandDrawer" class="island-drawer">
+              <div class="island-tabs" role="tablist" aria-label="Abas da Dynamic Island">
+                <button class="island-tab active" type="button" role="tab" data-island-tab="voice">🎙 Voz</button>
+                <button class="island-tab" type="button" role="tab" data-island-tab="weather">⛅ Clima</button>
+                <button class="island-tab" type="button" role="tab" data-island-tab="news">📰 Notícias</button>
+                <button class="island-tab" type="button" role="tab" data-island-tab="today">⏰ Hoje</button>
+                <button class="island-tab" type="button" role="tab" data-island-tab="prod">📋 Dia</button>
+                <button class="island-tab" type="button" role="tab" data-island-tab="pc">💻 PC</button>
+                <button class="island-tab" type="button" role="tab" data-island-tab="focus">⏱ Foco</button>
+                <button class="island-tab" type="button" role="tab" data-island-tab="tools">🧰 Extras</button>
+              </div>
+
+              <!-- Tab: Voz -->
+              <div class="island-panel active" data-island-panel="voice">
+                <div class="island-card-box">
+                  <div class="island-tag">Atendimento por Voz ou Texto • PT-BR</div>
+                  <div id="demoUserBubble" class="chat-bubble chat-user">
+                    “Ok, Nexus, me lembra todo dia às 8h de tomar vitamina”
+                  </div>
+                  <div id="demoBotBubble" class="chat-bubble chat-bot">
+                    🔔 Combinado! Criei um lembrete recorrente para <strong>todos os dias às 08:00</strong>: “Tomar vitamina”.
+                  </div>
+                  <div class="island-demo-bar">
+                    <span style="font-size:0.76rem;color:var(--text-muted)">Clique em “Simular Voz” acima para testar outros comandos</span>
+                    <span class="version-pill">Whisper Small Incluso + Kokoro / Edge</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab: Clima -->
+              <div class="island-panel" data-island-panel="weather">
+                <div class="island-card-box">
+                  <div class="island-tag">Clima em Tempo Real • Detecção Automática</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+                    <div>
+                      <strong style="font-size:1.35rem;">24°C • Céu Limpo</strong>
+                      <div style="font-size:0.82rem;color:var(--text-muted)">Sensação 25°C • Umidade 54% • Vento 11 km/h</div>
+                    </div>
+                    <span style="font-size:2rem;">☀️</span>
+                  </div>
+                  <div class="mini-stats-grid">
+                    <div class="mini-stat"><strong>Amanhã</strong><span>Máx 27°C / Mín 16°C</span></div>
+                    <div class="mini-stat"><strong>Fim de semana</strong><span>Sol com poucas nuvens</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab: Notícias -->
+              <div class="island-panel" data-island-panel="news">
+                <div class="island-card-box">
+                  <div class="island-tag">Briefing de Notícias • Filtro por Assunto</div>
+                  <div class="island-list">
+                    <div class="island-list-item"><span>🚀 Novas ferramentas locais aceleram IA no Windows 11</span><span style="color:var(--primary-bright)">Tech</span></div>
+                    <div class="island-list-item"><span>📈 Dólar fecha estável após divulgação de indicadores</span><span style="color:var(--primary-bright)">Economia</span></div>
+                    <div class="island-list-item"><span>🎧 Dicas de foco e pausas ativas no trabalho remoto</span><span style="color:var(--primary-bright)">Saúde</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab: Hoje -->
+              <div class="island-panel" data-island-panel="today">
+                <div class="island-card-box">
+                  <div class="island-tag">Resumo do Dia &amp; Lembretes Ativos</div>
+                  <div class="island-list">
+                    <div class="island-list-item"><span>⏰ 08:00 • Tomar vitamina (Diário)</span><span style="color:var(--success)">Ativo</span></div>
+                    <div class="island-list-item"><span>📅 14:30 • Reunião de alinhamento</span><span>Hoje</span></div>
+                    <div class="island-list-item"><span>💧 Lembrete de hidratação a cada 60 min</span><span style="color:var(--primary-bright)">Ligado</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab: Dia -->
+              <div class="island-panel" data-island-panel="prod">
+                <div class="island-card-box">
+                  <div class="island-tag">E-mails (Somente Leitura) • Tarefas • Contas</div>
+                  <div class="island-list">
+                    <div class="island-list-item"><span>✉️ Gmail: Nota fiscal recebida (não marca como lido)</span><span style="color:var(--primary-bright)">Abrir</span></div>
+                    <div class="island-list-item"><span>📋 Tarefa: Finalizar relatório mensal</span><span>Pendente</span></div>
+                    <div class="island-list-item"><span>💰 Conta: Internet Fibra • R$ 119,90</span><span style="color:var(--accent-bright)">Vence em 3d</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab: PC -->
+              <div class="island-panel" data-island-panel="pc">
+                <div class="island-card-box">
+                  <div class="island-tag">Monitor do Computador • Windows</div>
+                  <div class="mini-stats-grid">
+                    <div class="mini-stat"><strong>CPU: 14%</strong><span>RAM: 9,4 / 32 GB</span></div>
+                    <div class="mini-stat"><strong>GPU: 32°C • 6%</strong><span>VRAM livre: 7,4 GB</span></div>
+                    <div class="mini-stat"><strong>Disco C: 218 GB livres</strong><span>Motor: IA Local / Clássico</span></div>
+                    <div class="mini-stat"><strong>Volume: 50%</strong><span>🎵 Tocando via SMTC</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab: Foco -->
+              <div class="island-panel" data-island-panel="focus">
+                <div class="island-card-box">
+                  <div class="island-tag">Timer, Pomodoro &amp; Hidratação</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div>
+                      <strong style="font-size:1.55rem;font-family:var(--font-mono);">25:00</strong>
+                      <div style="font-size:0.8rem;color:var(--text-muted)">Sessão Pomodoro pronta • Alerta falado ao concluir</div>
+                    </div>
+                    <span class="version-pill">0% GPU</span>
+                  </div>
+                  <div class="mini-stats-grid">
+                    <div class="mini-stat"><strong>Hidratação</strong><span>Próximo aviso em 42 min</span></div>
+                    <div class="mini-stat"><strong>Modo Não Perturbe</strong><span>Automático em jogos</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab: Extras -->
+              <div class="island-panel" data-island-panel="tools">
+                <div class="island-card-box">
+                  <div class="island-tag">Rotinas em 1 Clique • Mídia • Utilitários</div>
+                  <div class="routine-row">
+                    <button class="routine-btn" type="button" data-routine="jogo">🎮 Modo Jogo</button>
+                    <button class="routine-btn" type="button" data-routine="trabalho">💼 Trabalho</button>
+                    <button class="routine-btn" type="button" data-routine="estudo">📚 Estudo</button>
+                  </div>
+                  <div id="routinePreviewText" style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:8px;">
+                    Clique em uma rotina acima para simular ou baixe MP3/MP4 do YouTube aberto, tire Print ou meça a velocidade da internet.
+                  </div>
+                  <div class="island-demo-bar">
+                    <span class="badge-chip">🎵 Baixar MP3 / 🎬 MP4</span>
+                    <span class="badge-chip">👁 Analisar Tela com IA</span>
+                    <span class="badge-chip">🌐 Speedtest</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="island-hint">
+            Experimente clicar nas 8 abas acima ou no botão <strong>Simular Voz</strong> para conhecer a interface real do NEXUS.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conceito -->
+    <section id="conceito" class="section section-alt">
+      <div class="container concept-grid reveal">
+        <div class="mascot-frame">
+          <div class="mascot-ring">
+            <img src="assets/img/nexus-bot-avatar.jpg" alt="Mascote oficial NEXUS AI" />
+          </div>
+          <div class="mascot-caption">
+            <span class="badge-chip">🧪 Versão Beta Pública</span>
+            <span class="badge-chip">🪟 Feito para Windows 10 &amp; 11</span>
+            <span class="badge-chip">🛡️ Dados 100% no seu PC</span>
+            <span class="badge-chip">🧩 Whisper + FFmpeg Inclusos</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="eyebrow">O Conceito</div>
+          <h2>Um assistente que mora no topo da tela e respeita o seu PC.</h2>
+          <p class="lead" style="margin-bottom: 24px;">
+            Em vez de abrir mais uma janela pesada ou depender de um navegador aberto, o NEXUS fica discretamente
+            ancorado na borda superior do Windows — pronto para responder em um atalho, comando de voz ou clique.
+          </p>
+
+          <div class="pillars-grid">
+            <article class="pillar-card">
+              <div class="card-icon">🎯</div>
+              <h3>Sempre à mão, nunca no caminho</h3>
+              <p>
+                Recolhe automaticamente quando você não está usando e ativa o <strong>Modo Não Perturbe</strong> sempre que
+                você abre um jogo ou vídeo em tela cheia.
+              </p>
+            </article>
+            <article class="pillar-card">
+              <div class="card-icon amber">⚙️</div>
+              <h3>4 Perfis Automáticos de Hardware</h3>
+              <p>
+                Diagnostica CPU, AVX2, RAM e GPU para aplicar o perfil ideal (de <em>Ultra-Leve</em> a <em>Completo</em>),
+                ajustando threads do Whisper e liberando modelos ociosos quando estiver na bateria.
+              </p>
+            </article>
+            <article class="pillar-card">
+              <div class="card-icon">🔒</div>
+              <h3>Privacidade em primeiro lugar</h3>
+              <p>
+                Lembretes, gastos, notas e tarefas ficam em banco SQLite local. Chaves de API e senhas de e-mail são
+                criptografadas nativamente pelo <strong>Windows DPAPI</strong>.
+              </p>
+            </article>
+            <article class="pillar-card">
+              <div class="card-icon amber">🚀</div>
+              <h3>Pronto em um único instalador</h3>
+              <p>
+                Já vem empacotado com interface Qt 6, motor de áudio, <strong>Whisper <code>small</code> offline</strong>,
+                FFmpeg e yt-dlp — sem precisar instalar Python ou baixar reconhecimento de voz à parte.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Funcionalidades -->
+    <section id="funcionalidades" class="section">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <div class="eyebrow">Funcionalidades Completas</div>
+          <h2>Tudo o que você precisa no dia a dia em 8 abas integradas.</h2>
+          <p class="lead">
+            Do controle rápido do Windows à leitura inteligente da sua tela, o NEXUS reúne voz, automação e organização em um só lugar.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide reveal">
+            <div class="card-icon">🎙</div>
+            <h3>Voz Natural PT-BR, Whisper Incluso &amp; Fala Instantânea</h3>
+            <p>
+              Converse apertando <code>Ctrl + Alt + N</code> ou falando frases como <code>“Ok, Nexus...”</code>,
+              <code>“Bom dia, Nexus”</code>, <code>“Boa tarde, Nexus”</code> ou <code>“Boa noite, Nexus”</code>.
+              O modelo <strong>Whisper <code>small</code> offline já vem embutido no instalador</strong> (com opção para
+              <code>base</code> ou <code>tiny</code> em PCs leves). Na resposta por voz, o fatiamento inteligente da primeira
+              frase e o cache local garantem fala quase instantânea entre 5 vozes na nuvem (Brian, Thalita, Ava, Antônio,
+              Francisca) e 3 vozes <strong>100% offline</strong> (Alex, Dora e Santa via Kokoro).
+            </p>
+            <div class="tag-list">
+              <span class="tag-item">Whisper small incluso</span>
+              <span class="tag-item">Wake Word configurável</span>
+              <span class="tag-item">Cache TTS + Kokoro offline</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="card-icon amber">👁</div>
+            <h3>Visão de Tela com IA</h3>
+            <p>
+              Clique em <strong>Analisar Tela</strong> ou peça por voz: o NEXUS captura o que está aberto e explica mensagens de erro,
+              textos em inglês, janelas ou códigos na hora.
+            </p>
+            <div class="tag-list">
+              <span class="tag-item">Leitura de erros</span>
+              <span class="tag-item">Resumo de texto copiado</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="card-icon">⚡</div>
+            <h3>Rotinas com Seletor de Apps</h3>
+            <p>
+              Use rotinas prontas como <strong>🎮 Modo Jogo</strong> (libera memória da GPU e abre a Steam),
+              <strong>💼 Modo Trabalho</strong> e <strong>📚 Modo Estudo</strong>, ou crie as suas com o seletor visual
+              <strong>Escolher apps…</strong> (ou qualquer <code>.exe</code>).
+            </p>
+            <div class="tag-list">
+              <span class="tag-item">Liberar GPU</span>
+              <span class="tag-item">Seletor visual de apps</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="card-icon">✉️</div>
+            <h3>E-mails Multi-Provedor Seguros</h3>
+            <p>
+              Alertas e resumo de mensagens não lidas para <strong>Gmail, Outlook/Hotmail, Yahoo, iCloud, Zoho, UOL, Terra</strong>
+              e IMAP personalizado. Acesso estritamente <strong>somente-leitura</strong> (<code>BODY.PEEK</code>): nunca altera o status dos seus e-mails.
+            </p>
+            <div class="tag-list">
+              <span class="tag-item">IMAP Readonly</span>
+              <span class="tag-item">Senha protegida DPAPI</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="card-icon amber">📋</div>
+            <h3>Agenda, Compras &amp; Finanças</h3>
+            <p>
+              Gerencie lembretes únicos ou recorrentes (diários, dias úteis ou semanais), lista de compras, registro de gastos
+              mensais, notas rápidas, tarefas e vencimento de contas a pagar.
+            </p>
+            <div class="tag-list">
+              <span class="tag-item">Lembretes recorrentes</span>
+              <span class="tag-item">Gastos &amp; Contas</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="card-icon">💻</div>
+            <h3>Telemetria do PC &amp; Controles</h3>
+            <p>
+              Acompanhe CPU, RAM, disco livre e GPU (NVIDIA, AMD ou Intel) em tempo real. Controle volume, brilho da tela,
+              bateria, músicas tocando (Windows SMTC com capa do álbum) e pastas do sistema.
+            </p>
+            <div class="tag-list">
+              <span class="tag-item">Sensores ao vivo</span>
+              <span class="tag-item">Controle SMTC</span>
+            </div>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="card-icon">⏱</div>
+            <h3>Foco, Hidratação &amp; Briefing</h3>
+            <p>
+              Timer e Pomodoro com aviso falado (0% GPU), lembretes automáticos para beber água, previsão do tempo pela sua
+              cidade e notícias filtradas pelo assunto que você escolher.
+            </p>
+            <div class="tag-list">
+              <span class="tag-item">Pomodoro</span>
+              <span class="tag-item">Clima &amp; Notícias</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-wide reveal">
+            <div class="card-icon amber">🧰</div>
+            <h3>Utilitários Extras Integrados</h3>
+            <p>
+              Baixe vídeos em <strong>MP4</strong> ou áudios em <strong>MP3</strong> colando qualquer link — ou deixe em branco
+              para capturar automaticamente o vídeo do YouTube aberto. Conte ainda com captura de tela rápida, teste de velocidade
+              da internet (Speedtest), calculadora, conversor de moedas/unidades, tradutor e gerador de senhas fortes.
+            </p>
+            <div class="tag-list">
+              <span class="tag-item">yt-dlp + FFmpeg inclusos</span>
+              <span class="tag-item">Cotações &amp; Wikipedia</span>
+              <span class="tag-item">Speedtest</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- IA Flexível & Hardware -->
+    <section id="ia" class="section section-alt">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <div class="eyebrow">Arquitetura Híbrida</div>
+          <h2>Você decide como o NEXUS pensa: Clássico, Local ou Nuvem.</h2>
+          <p class="lead">
+            Não tem placa de vídeo dedicada? Sem problemas. Quer privacidade total offline? Use Ollama. Prefere máxima velocidade na nuvem? Conecte sua chave de API.
+          </p>
+        </div>
+
+        <div class="ai-modes-grid">
+          <article class="ai-card reveal">
+            <span class="ai-badge green">0% GPU • Sem IA</span>
+            <h3>Modo Clássico</h3>
+            <p style="color:var(--text-muted);font-size:0.92rem;margin:0;">
+              Funciona em qualquer computador ou notebook Windows com consumo mínimo, respondendo instantaneamente a dezenas de comandos rápidos.
+            </p>
+            <ul class="check-list">
+              <li>Clima, hora, data, notícias e cotações</li>
+              <li>Lembretes, compras, gastos, notas e contas</li>
+              <li>Volume, brilho, mídia, timers e rotinas</li>
+              <li>Zero necessidade de internet para comandos locais</li>
+            </ul>
+          </article>
+
+          <article class="ai-card featured reveal">
+            <span class="ai-badge">Offline &amp; Privada</span>
+            <h3>IA Local (Ollama)</h3>
+            <p style="color:var(--text-muted);font-size:0.92rem;margin:0;">
+              Roda diretamente no seu computador sem mensalidades. No Windows, ativa automaticamente <strong>Vulkan para GPUs AMD e Intel</strong> (além de CUDA na NVIDIA), Flash Attention e cache KV otimizado.
+            </p>
+            <ul class="check-list">
+              <li>Vulkan automático (AMD/Intel) + CUDA (NVIDIA)</li>
+              <li>Suporte a tool calling e análise de tela (Visão)</li>
+              <li>Escolha livre da pasta onde salvar os modelos</li>
+              <li>Botão “Liberar GPU” com 1 clique antes de jogar</li>
+            </ul>
+          </article>
+
+          <article class="ai-card reveal">
+            <span class="ai-badge amber">Multi-Provedor + Fallback</span>
+            <h3>IA na Nuvem</h3>
+            <p style="color:var(--text-muted);font-size:0.92rem;margin:0;">
+              Levíssima para o PC e rápida nas respostas. Conecte múltiplos provedores com ordem personalizável de fallback e checagem de saúde automática.
+            </p>
+            <ul class="check-list">
+              <li>Google Gemini, Groq, OpenRouter, OpenAI e OpenAI-compatível</li>
+              <li>Ordem de fallback configurável + botão “Testar / Verificar todos”</li>
+              <li>Detecção automática de Visão de Tela por modelo</li>
+              <li>Chaves criptografadas com Windows DPAPI</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="profiles-strip reveal" aria-label="Perfis automáticos de hardware">
+          <div class="profile-chip">
+            <strong>⚡ Perfil Ultra-Leve</strong>
+            <span>Modo Clássico (0% GPU), Whisper <code>tiny</code> e wake word desligado para máxima fluidez.</span>
+          </div>
+          <div class="profile-chip">
+            <strong>💡 Perfil Notebook Leve</strong>
+            <span>Indica IA na Nuvem ou Clássico, threads limitadas e descarregamento rápido na bateria.</span>
+          </div>
+          <div class="profile-chip">
+            <strong>⚖️ Perfil Intermediário</strong>
+            <span>Suporta IA Local com <code>gemma3:4b</code> / <code>qwen3:4b</code> e Whisper <code>base</code>.</span>
+          </div>
+          <div class="profile-chip">
+            <strong>🚀 Perfil Completo</strong>
+            <span>Hardware com 8 GB+ VRAM: libera <code>qwen3.5:9b</code> com Visão e Whisper <code>small</code>.</span>
+          </div>
+        </div>
+
+        <div class="table-card reveal">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <div>
+              <h3 style="margin-bottom:4px;">Catálogo de Modelos Locais (Detectado Automaticamente)</h3>
+              <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">
+                O diagnóstico de hardware do NEXUS avalia CPU, suporte a AVX2, RAM e VRAM para recomendar o melhor modelo.
+              </p>
+            </div>
+            <span class="version-pill">Ollama Engine</span>
+          </div>
+
+          <table class="models-table">
+            <thead>
+              <tr>
+                <th>Modelo</th>
+                <th>Tamanho</th>
+                <th>RAM Mínima</th>
+                <th>GPU / VRAM</th>
+                <th>Visão de Tela</th>
+                <th>Perfil</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td><strong>Qwen 3.5 (9B)</strong></td>
+                <td>6,6 GB</td>
+                <td>14 GB+</td>
+                <td>8 GB+ VRAM</td>
+                <td>Sim (Analisa tela)</td>
+                <td><span class="version-pill">⭐ Recomendado e testado</span></td>
+              </tr>
+              <tr>
+                <td><strong>Gemma 3 (4B)</strong></td>
+                <td>3,3 GB</td>
+                <td>10 GB+</td>
+                <td>4 GB+ VRAM</td>
+                <td>Sim (Analisa tela)</td>
+                <td>⚖️ Equilibrado</td>
+              </tr>
+              <tr>
+                <td><strong>Qwen 3 (4B)</strong></td>
+                <td>2,6 GB</td>
+                <td>8 GB+</td>
+                <td>3,5 GB+ VRAM</td>
+                <td>Somente texto</td>
+                <td>🚀 Rápido</td>
+              </tr>
+              <tr>
+                <td><strong>Qwen 3 (1.7B)</strong></td>
+                <td>1,4 GB</td>
+                <td>7 GB+</td>
+                <td>Roda apenas na CPU</td>
+                <td>Somente texto</td>
+                <td>💡 Leve (Notebooks)</td>
+              </tr>
+              <tr>
+                <td><strong>Llama 3.2 (1B)</strong></td>
+                <td>1,3 GB</td>
+                <td>6 GB+</td>
+                <td>Roda apenas na CPU</td>
+                <td>Somente texto</td>
+                <td>⚡ Ultraleve</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tutorial: Como Instalar, Configurar e Usar -->
+    <section id="tutorial" class="section">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <div class="eyebrow">Tutorial Completo</div>
+          <h2>Como instalar, configurar e usar no dia a dia.</h2>
+          <p class="lead">
+            Do primeiro clique no instalador até o domínio dos atalhos, o NEXUS guia você passo a passo sem complicação.
+          </p>
+        </div>
+
+        <!-- Instalação -->
+        <div class="install-steps">
+          <article class="step-card reveal">
+            <div class="step-num">1</div>
+            <h3>Baixe o Instalador Beta</h3>
+            <p>
+              Faça o download do <code data-config="file-name">NEXUS-Setup-1.6.1-beta.exe</code> (<span data-config="file-size">~635 MB</span>)
+              via GitHub Releases diretamente nesta página. Ele já inclui o Whisper <code>small</code> offline, FFmpeg e yt-dlp.
+            </p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-num">2</div>
+            <h3>Execute a Instalação</h3>
+            <p>
+              Abra o instalador e siga os botões padrão até concluir. Um atalho será criado no Menu Iniciar e você poderá iniciar
+              com o Windows automaticamente.
+            </p>
+            <div class="smartscreen-note">
+              <strong>Dica sobre o Windows SmartScreen (Beta):</strong> em builds Beta independentes, o Windows pode exibir “O Windows protegeu o computador”. Clique em <strong>Mais informações → Executar assim mesmo</strong>.
+            </div>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-num">3</div>
+            <h3>Complete o Assistente em 4 Etapas</h3>
+            <p>
+              Na primeira execução, o NEXUS abre o <strong>Assistente de Configuração Inicial</strong> automaticamente para ajustar
+              seu nome, áudio, IA e preferências em cerca de 2 minutos.
+            </p>
+          </article>
+        </div>
+
+        <!-- Stepper Interativo das 4 Etapas do Onboarding -->
+        <div class="stepper-shell reveal">
+          <div style="margin-bottom:18px;">
+            <h3 style="margin-bottom:4px;">Guia Interativo do Assistente de Configuração Inicial</h3>
+            <p style="margin:0;font-size:0.9rem;color:var(--text-muted);">
+              Clique nas 4 etapas abaixo para ver exatamente o que você configura na primeira abertura do NEXUS:
+            </p>
+          </div>
+
+          <div class="stepper-nav" role="tablist" aria-label="Etapas do Assistente Inicial">
+            <button class="stepper-tab active" type="button" data-step-target="1">
+              <span>Etapa 1</span>
+              <strong>Nome &amp; Tema</strong>
+            </button>
+            <button class="stepper-tab" type="button" data-step-target="2">
+              <span>Etapa 2</span>
+              <strong>Áudio &amp; Voz</strong>
+            </button>
+            <button class="stepper-tab" type="button" data-step-target="3">
+              <span>Etapa 3</span>
+              <strong>Hardware &amp; IA</strong>
+            </button>
+            <button class="stepper-tab" type="button" data-step-target="4">
+              <span>Etapa 4</span>
+              <strong>Clima &amp; E-mail</strong>
+            </button>
+          </div>
+
+          <!-- Step 1 -->
+          <div class="stepper-panel active" data-step-panel="1">
+            <div>
+              <h3>Passo 1: Identidade, Aparência e Inicialização</h3>
+              <p style="color:var(--text-secondary);">
+                Personalize como o NEXUS vai chamar você nas saudações e respostas por voz, escolha o tema visual da Dynamic Island
+                e defina se ele deve abrir junto com o Windows.
+              </p>
+              <ul class="check-list">
+                <li><strong>Seu nome ou apelido:</strong> usado nos cumprimentos e lembretes falados.</li>
+                <li><strong>Tema visual:</strong> 🌙 <em>Escuro Moderno</em> (recomendado) ou ☀️ <em>Claro Suave</em>.</li>
+                <li><strong>Iniciar com o Windows:</strong> opção ativada por padrão para o assistente estar sempre pronto.</li>
+              </ul>
+            </div>
+            <div class="wizard-preview">
+              <div class="wizard-preview-title">Prévia da Tela — Etapa 1 de 4</div>
+              <div class="wizard-row"><span>Como quer ser chamado(a)?</span><strong>Elias</strong></div>
+              <div class="wizard-row"><span>Aparência visual</span><strong>🌙 Escuro Moderno</strong></div>
+              <div class="wizard-row"><span>Iniciar automaticamente</span><strong style="color:var(--success)">✓ Ativado</strong></div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="stepper-panel" data-step-panel="2">
+            <div>
+              <h3>Passo 2: Microfone, Saída de Áudio e Voz do NEXUS</h3>
+              <p style="color:var(--text-secondary);">
+                Escolha o microfone de entrada e o dispositivo onde quer ouvir as respostas (caixa de som ou fone). Você pode testar
+                a voz e o microfone antes de avançar.
+              </p>
+              <ul class="check-list">
+                <li><strong>Voz de resposta:</strong> escolha entre 5 vozes na nuvem (Brian, Thalita, Ava, Antônio, Francisca) ou 3 vozes <strong>offline</strong> (Alex, Dora, Santa).</li>
+                <li><strong>Transcrição (Whisper):</strong> o modelo <code>small</code> já vem pronto de fábrica no instalador (com opção <code>base</code> ou <code>tiny</code>).</li>
+                <li><strong>Wake Word opcional:</strong> ative para chamar com <code>“Ok, Nexus...”</code> sem apertar teclas.</li>
+              </ul>
+            </div>
+            <div class="wizard-preview">
+              <div class="wizard-preview-title">Prévia da Tela — Etapa 2 de 4</div>
+              <div class="wizard-row"><span>Microfone de entrada</span><strong>Padrão do Windows</strong></div>
+              <div class="wizard-row"><span>Saída de áudio</span><strong>Alto-falantes / Fone</strong></div>
+              <div class="wizard-row"><span>Whisper offline</span><strong style="color:var(--success)">✓ small incluso</strong></div>
+              <div class="wizard-row"><span>Atalho de voz</span><strong>Ctrl + Alt + N</strong></div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="stepper-panel" data-step-panel="3">
+            <div>
+              <h3>Passo 3: Diagnóstico do PC &amp; Escolha da Inteligência Artificial</h3>
+              <p style="color:var(--text-secondary);">
+                O NEXUS lê CPU, AVX2, RAM, disco e placa de vídeo para aplicar um dos 4 perfis recomendados. Escolha livremente entre 3 modos:
+              </p>
+              <ul class="check-list">
+                <li><strong>IA Local (Ollama):</strong> Vulkan automático para AMD/Intel e CUDA na NVIDIA; baixe o modelo recomendado na pasta que preferir.</li>
+                <li><strong>IA na Nuvem:</strong> cole sua chave (Gemini, Groq, OpenRouter, OpenAI ou servidor compatível) e use <em>Buscar modelos</em> com fallback automático.</li>
+                <li><strong>Modo Clássico (Sem IA):</strong> 0% GPU, com todos os comandos rápidos, timers, rotinas e clima ativos.</li>
+              </ul>
+            </div>
+            <div class="wizard-preview">
+              <div class="wizard-preview-title">Prévia da Tela — Etapa 3 de 4</div>
+              <div class="wizard-row"><span>Diagnóstico automático</span><strong>CPU + RAM + GPU detectados</strong></div>
+              <div class="wizard-row"><span>Modo escolhido</span><strong>Local / Nuvem / Clássico</strong></div>
+              <div class="wizard-row"><span>Fallback inteligente</span><strong style="color:var(--success)">✓ Automático na nuvem</strong></div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="stepper-panel" data-step-panel="4">
+            <div>
+              <h3>Passo 4: Clima, Notícias e E-mail Somente-Leitura (Opcional)</h3>
+              <p style="color:var(--text-secondary);">
+                Defina sua cidade (ou deixe em <code>auto</code>), escolha um tema favorito de notícias e, se desejar, conecte
+                sua caixa de entrada para receber avisos na Dynamic Island.
+              </p>
+              <ul class="check-list">
+                <li><strong>Clima &amp; Briefing:</strong> temperatura local e notícias filtradas pelo assunto que você curte.</li>
+                <li><strong>E-mail seguro:</strong> suporte guiado com botão direto para criar <em>Senha de App</em> (Gmail, Outlook, Yahoo, iCloud e mais).</li>
+                <li><strong>Testar conexão:</strong> valide antes de concluir — suas senhas ficam criptografadas no Windows DPAPI.</li>
+              </ul>
+            </div>
+            <div class="wizard-preview">
+              <div class="wizard-preview-title">Prévia da Tela — Etapa 4 de 4</div>
+              <div class="wizard-row"><span>Cidade do clima</span><strong>auto (pela internet)</strong></div>
+              <div class="wizard-row"><span>Assunto de notícias</span><strong>Tecnologia</strong></div>
+              <div class="wizard-row"><span>Avisos de e-mail</span><strong>Gmail (IMAP somente-leitura)</strong></div>
+            </div>
+          </div>
+
+          <div class="stepper-footer">
+            <button id="stepPrevBtn" class="btn btn-secondary btn-sm" type="button" disabled>← Etapa anterior</button>
+            <span id="stepCounterLabel" style="font-size:0.86rem;color:var(--text-muted);font-weight:600;">Etapa 1 de 4</span>
+            <button id="stepNextBtn" class="btn btn-primary btn-sm" type="button">Próxima etapa →</button>
+          </div>
+        </div>
+
+        <!-- Guia de Uso Diário -->
+        <div class="daily-guide-grid">
+          <article class="guide-box reveal">
+            <h3>⌨️ Atalhos &amp; Ativação</h3>
+            <ul>
+              <li><code>Ctrl + Alt + N</code>: ativa ou interrompe a escuta por voz de qualquer tela.</li>
+              <li><strong>Wake Word:</strong> diga <code>“Ok, Nexus”</code> ou <code>“Bom dia / Boa tarde / Boa noite, Nexus”</code>.</li>
+              <li><strong>Botão 📌 Fixar:</strong> mantém a Dynamic Island aberta sem recolher automaticamente.</li>
+            </ul>
+          </article>
+
+          <article class="guide-box reveal">
+            <h3>🖱️ Bandeja do Sistema (Tray)</h3>
+            <ul>
+              <li><strong>Clique esquerdo</strong> no ícone do NEXUS próximo ao relógio: mostra ou oculta a Dynamic Island.</li>
+              <li><strong>Clique direito</strong>: abre menu rápido com <em>Configurações</em>, reabrir assistente e <em>Encerrar</em>.</li>
+            </ul>
+          </article>
+
+          <article class="guide-box reveal">
+            <h3>⚙️ 7 Abas &amp; Diagnóstico Beta</h3>
+            <p>
+              Ajuste tudo a qualquer momento em <strong>Geral</strong>, <strong>Voz &amp; Áudio</strong>,
+              <strong>Inteligência Artificial</strong> (com botão <em>Aplicar perfil recomendado</em>), <strong>Aparência &amp; Clima</strong>,
+              <strong>Briefing &amp; Saúde</strong>, <strong>Rotinas</strong> e <strong>E-mail &amp; Sistema</strong> — onde fica o botão
+              <strong>🧪 Exportar Diagnóstico Completo (Beta)</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explorador de Comandos -->
+    <section id="comandos" class="section section-alt">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <div class="eyebrow">Biblioteca de Comandos</div>
+          <h2>O que você pode dizer ou digitar para o NEXUS.</h2>
+          <p class="lead">
+            Filtre por categoria ou pesquise um comando. Clique em qualquer card abaixo para copiar a frase de exemplo.
+          </p>
+        </div>
+
+        <div class="commands-controls reveal">
+          <div class="filter-pills" role="group" aria-label="Filtrar comandos por categoria">
+            <button class="filter-pill active" type="button" data-cmd-filter="all">Todos</button>
+            <button class="filter-pill" type="button" data-cmd-filter="info">Hora &amp; Clima</button>
+            <button class="filter-pill" type="button" data-cmd-filter="lembretes">Lembretes</button>
+            <button class="filter-pill" type="button" data-cmd-filter="financas">Compras &amp; Finanças</button>
+            <button class="filter-pill" type="button" data-cmd-filter="sistema">PC &amp; Mídia</button>
+            <button class="filter-pill" type="button" data-cmd-filter="web">Web &amp; Extras</button>
+            <button class="filter-pill" type="button" data-cmd-filter="ia">IA &amp; Visão</button>
+          </div>
+          <input
+            id="commandSearch"
+            class="command-search"
+            type="search"
+            placeholder="🔎 Buscar comando (ex.: dólar, brilho, pizza...)"
+            aria-label="Buscar comando de exemplo"
+          />
+        </div>
+
+        <div id="commandsGrid" class="commands-grid reveal">
+          <button class="cmd-chip" type="button" data-category="info" data-copy="como está o clima">
+            <span class="cmd-phrase">“como está o clima”</span>
+            <span class="cmd-desc">Mostra temperatura atual, sensação térmica e previsão.</span>
+            <span class="cmd-meta"><span>Hora &amp; Clima</span><span>0% GPU</span></span>
+          </button>
+
+          <button class="cmd-chip" type="button" data-category="info" data-copy="previsão em Campinas">
+            <span class="cmd-phrase">“previsão em Campinas”</span>
+            <span class="cmd-desc">Consulta o clima de qualquer cidade específica na hora.</span>
+            <span class="cmd-meta"><span>Hora &amp; Clima</span><span>0% GPU</span></span>
+          </button>
+
+          <button class="cmd-chip" type="button" data-category="info" data-copy="quanto está o dólar">
+            <span class="cmd-phrase">“quanto está o dólar”</span>
+            <span class="cmd-desc">Retorna a cotação atualizada ou converte valores (ex.: 50 euros em reais).</span>
+            <span class="cmd-meta"><span>Hora &amp; Clima</span><span>0% GPU</span></span>
+          </button>
+
+          <button class="cmd-chip" type="button" data-category="info" data-copy="últimas notícias">
+            <span class="cmd-phrase">“últimas notícias”</span>
+            <span class="cmd-desc">Lê as manchetes do dia filtradas pelo seu assunto favorito.</span>
+            <span class="cmd-meta"><span>Hora &amp; Clima</span><span>0% GPU</span></span>
+          </button>
+
+          <button class="cmd-chip" type="button" data-category="lembretes" data-copy="me lembra em 10 minutos de desligar o forno">
+            <span class="cmd-phrase">“me lembra em 10 minutos de desligar o forno”</span>
+            <span class="cmd-desc">Cria um alerta rápido único com aviso visual e por voz.</span>
+            <span class="cmd-meta"><span>Lembretes</span><span>0% GPU</span></span>
+          </button>
+
+          <button class="cmd-chip" type="button" data-category="lembretes" data-copy="me lembra todo dia às 8h de tomar remédio">
+            <span class="cmd-phrase">“me lembra todo dia às 8h de tomar remédio”</span>
+            <span class="cmd-desc">Agenda lembretes recorrentes diários, semanais ou de segunda a sexta.</span>
+            <span class="cmd-meta"><span>Lembretes</span><span>0% GPU</span></span>
+          </button>
+
+          <button class="cmd-chip" type="button" data-category="lembretes" data-copy="iniciar pomodoro">
+            <span class="cmd-phrase">“iniciar pomodoro”</span>
+            <span class="cmd-desc">Ativa timer de foco de 25 min ou lembrete de água a cada 1 hora.</span>
+            <span class="cmd-meta"><span>Lembretes</span><span>0% GPU</span></span>
+          </button>
+
+          <button class="cmd-chip" type="button" data-category="financas" data-copy="adiciona leite na lista de compras">
+            <span class="cmd-phrase">“adiciona leite na lista de compras”</span>
+            <span class="cmd-desc">Salva itens na sua lista local e permite consultar ou limpar tudo por voz.</span>
+            <span class="cmd-meta"><span>Compras &amp; Finanças</span><span>0% GPU</span></span>
+          </button>
+
+          <button class="cmd-chip" type="button" data-category="financas" data-copy="anota gasto de 45 reais no mercado">
+            <span class="cmd-phrase">“anota gasto de 45 reais no mercado”</span>
+            <span class="cmd-desc">Registra despesas e responde quando você perguntar “quanto gastei esse mês”.</span>
+            <span class="cmd-meta"><span>Compras &amp; Finanças</span><span>0% GPU</span></span>
+          </button>
+
+          <button class="cmd-chip" type="button" data-category="financas" data-copy="adiciona conta luz de 180 reais dia 15">
+            <span class="cmd-phrase">“adiciona conta luz de 180 reais dia 15”</span>
+            <span class="cmd-desc">Cadastra contas a pagar com contagem regressiva na aba Dia.</span>
+            <span class="cmd-meta"><span>Compras &amp; Finanças</span><span>0% GPU</span></span>
+          </button>
+
+          <button class="cmd-chip" type="button" data-category="sistema" data-copy="volume em 50">
+            <span class="cmd-phrase">“volume em 50”</span>
+            <span class="cmd-desc">Ajusta o áudio principal do Windows ou brilho da tela (ex.: brilho em 70%).</span>
+            <span class="cmd-meta"><span>PC &amp; Mídia</span><span>0% GPU</span></span>
+          </button>
+
+          <button class="cmd-chip" type="button" data-category="sistema" data-copy="próxima música">
+            <span class="cmd-phrase">“próxima música”</span>
+            <span class="cmd-desc">Controla Spotify, YouTube ou player ativo via Windows SMTC (pausar, voltar, avançar).</span>
+            <span class="cmd-meta"><span>PC &amp; Mídia</span><span>0% GPU</span></span>
+          </button>
+
+          <button class="cmd-chip" type="button" data-category="sistema" data-copy="abrir pasta downloads">
+            <span class="cmd-phrase">“abrir pasta downloads”</span>
+            <span class="cmd-desc">Abre pastas do sistema, apps instalados, gerenciador de tarefas ou bloqueia a tela.</span>
+            <span class="cmd-meta"><span>PC &amp; Mídia</span><span>0% GPU</span></span>
+          </button>
+
+          <button class="cmd-chip" type="button" data-category="web" data-copy="traduzir bom dia para inglês">
+            <span class="cmd-phrase">“traduzir bom dia para inglês”</span>
+            <span class="cmd-desc">Traduções rápidas, pesquisas na web/YouTube, Wikipedia e leitura de texto copiado.</span>
+            <span class="cmd-meta"><span>Web &amp; Extras</span><span>0% GPU</span></span>
+          </button>
+
+          <button class="cmd-chip" type="button" data-category="web" data-copy="quanto é 15% de 340">
+            <span class="cmd-phrase">“quanto é 15% de 340”</span>
+            <span class="cmd-desc">Calculadora instantânea, conversor de unidades (km, °C), senha forte e speedtest.</span>
+            <span class="cmd-meta"><span>Web &amp; Extras</span><span>0% GPU</span></span>
+          </button>
+
+          <button class="cmd-chip" type="button" data-category="ia" data-copy="analisa a minha tela e explica esse erro">
+            <span class="cmd-phrase">“analisa a minha tela e explica esse erro”</span>
+            <span class="cmd-desc">Usa Visão de Tela (IA Local ou Nuvem) para ler a janela aberta e ajudar na hora.</span>
+            <span class="cmd-meta"><span>IA &amp; Visão</span><span>IA Ativa</span></span>
+          </button>
+
+          <button class="cmd-chip" type="button" data-category="ia" data-copy="resuma o texto copiado">
+            <span class="cmd-phrase">“resuma o texto copiado”</span>
+            <span class="cmd-desc">Lê a área de transferência do Windows e gera um resumo objetivo por voz e texto.</span>
+            <span class="cmd-meta"><span>IA &amp; Visão</span><span>IA Ativa</span></span>
+          </button>
+
+          <button class="cmd-chip" type="button" data-category="ia" data-copy="me ajuda a organizar minhas tarefas de hoje">
+            <span class="cmd-phrase">“me ajuda a organizar minhas tarefas de hoje”</span>
+            <span class="cmd-desc">Conversa contextual usando sua memória, tarefas, lembretes e provedor de IA ativo.</span>
+            <span class="cmd-meta"><span>IA &amp; Visão</span><span>IA Ativa</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="download-box reveal">
+          <div>
+            <div id="downloadStatusBanner" class="status-banner ready">
+              ✓ Download direto disponível para Windows (<span data-config="version-label">v1.6.1-beta</span> • GitHub Releases)
+            </div>
+            <h2 style="margin-bottom:10px;">
+              Baixe o NEXUS Desktop para Windows <span class="beta-pill">BETA</span>
+            </h2>
+            <p class="lead">
+              Tenha a Dynamic Island inteligente no seu Windows 10 ou 11 em poucos minutos. O instalador da
+              <strong>v1.6.1-beta</strong> já inclui o modelo de reconhecimento de voz offline <strong>Whisper <code>small</code></strong>, FFmpeg e yt-dlp.
+            </p>
+
+            <div class="beta-banner">
+              <span>🧪</span>
+              <div>
+                <strong>Versão em Fase Beta Pública:</strong> você já pode usar todos os recursos no dia a dia, mas novas melhorias e correções chegam com frequência. Encontrou algum erro ou tem uma ideia? <a href="#feedback" style="text-decoration:underline;color:var(--accent-bright);">Envie seu feedback com o log de diagnóstico</a>.
+              </div>
+            </div>
+
+            <div class="download-meta-grid">
+              <div class="meta-pill">
+                <span>Versão Atual</span>
+                <strong data-config="version-label">v1.6.1-beta</strong>
+              </div>
+              <div class="meta-pill">
+                <span>Arquivo</span>
+                <strong data-config="file-name">NEXUS-Setup-1.6.1-beta.exe</strong>
+              </div>
+              <div class="meta-pill">
+                <span>Tamanho do Instalador</span>
+                <strong data-config="file-size">~635 MB</strong>
+              </div>
+              <div class="meta-pill">
+                <span>Compatibilidade</span>
+                <strong data-config="requirements">Windows 10 / 11 (64-bit)</strong>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <button class="btn btn-primary btn-lg" type="button" data-download-trigger>
+                ⬇ Baixar Instalador Beta (<span data-config="file-name">NEXUS-Setup-1.6.1-beta.exe</span>)
+              </button>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/eliasmds/nexus-desktop/releases"
+                data-config-href="releases-url"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                📦 Ver no GitHub Releases
+              </a>
+              <a class="btn btn-secondary" href="#feedback">
+                💬 Reportar Bug / Sugestão
+              </a>
+            </div>
+          </div>
+
+          <div class="req-card">
+            <h4>💻 Requisitos Mínimos (Modo Clássico &amp; IA Nuvem)</h4>
+            <ul>
+              <li>Windows 10 ou Windows 11 (64-bit)</li>
+              <li>4 GB de memória RAM (6 GB+ recomendado)</li>
+              <li>~1,5 GB livres em disco (já inclui Whisper <code>small</code> offline)</li>
+              <li>Microfone (opcional — também funciona por texto)</li>
+            </ul>
+
+            <h4>🧠 Recomendado para IA Local (Ollama + Visão)</h4>
+            <ul>
+              <li>16 GB de RAM ou mais</li>
+              <li>Placa de vídeo dedicada com 8 GB+ de VRAM (NVIDIA CUDA ou AMD/Intel via Vulkan para <code>qwen3.5:9b</code>)</li>
+              <li>Ou 4 GB VRAM / apenas CPU para modelos leves (<code>gemma3:4b</code>, <code>qwen3:1.7b</code>)</li>
+              <li>2 a 8 GB livres para armazenar o modelo escolhido</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback & Reportar Problemas (Beta) -->
+    <section id="feedback" class="section section-alt">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <div class="eyebrow">🧪 Beta Feedback</div>
+          <h2>Sugestões de Melhoria &amp; Reportar Problemas</h2>
+          <p class="lead">
+            Sua experiência ajuda a lapidar o NEXUS antes do lançamento final. Envie uma sugestão ou relate um erro anexando o arquivo de diagnóstico exportado pelo programa.
+          </p>
+        </div>
+
+        <div class="feedback-grid">
+          <div class="feedback-card reveal">
+            <div id="feedbackStatusBanner" class="feedback-alert" role="status" aria-live="polite"></div>
+
+            <form
+              id="feedbackForm"
+              class="feedback-form"
+              action="https://formsubmit.co/eliassilvam@gmail.com"
+              method="POST"
+              enctype="multipart/form-data"
+            >
+              <input type="hidden" id="feedbackSubject" name="_subject" value="[NEXUS Beta • Reportar Problema]" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" id="feedbackNextUrl" name="_next" value="https://eliasmds.github.io/nexus-desktop/?feedback=sent#feedback" />
+              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+              <div class="form-field">
+                <span class="form-label">O que você deseja enviar?</span>
+                <div class="feedback-type-group" role="radiogroup" aria-label="Tipo de feedback">
+                  <label class="feedback-type-option active" data-feedback-type-label="bug">
+                    <input type="radio" name="tipo" value="Reportar Problema" checked />
+                    <span>🐞 Reportar Problema</span>
+                  </label>
+                  <label class="feedback-type-option" data-feedback-type-label="sugestao">
+                    <input type="radio" name="tipo" value="Sugestão de Melhoria" />
+                    <span>💡 Sugestão de Melhoria</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label class="form-label" for="feedbackName">Seu nome (opcional)</label>
+                  <input
+                    id="feedbackName"
+                    class="form-input"
+                    type="text"
+                    name="nome"
+                    placeholder="Ex.: João Silva"
+                    autocomplete="name"
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="feedbackEmail">E-mail para retorno (opcional)</label>
+                  <input
+                    id="feedbackEmail"
+                    class="form-input"
+                    type="email"
+                    name="email"
+                    placeholder="voce@exemplo.com"
+                    autocomplete="email"
+                  />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label class="form-label" for="feedbackTitle">Assunto</label>
+                  <input
+                    id="feedbackTitle"
+                    class="form-input"
+                    type="text"
+                    name="assunto"
+                    placeholder="Ex.: Erro ao reconhecer microfone USB / Ideia de atalho"
+                    required
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="feedbackVersion">Versão instalada</label>
+                  <input
+                    id="feedbackVersion"
+                    class="form-input"
+                    type="text"
+                    name="versao"
+                    value="v1.6.1-beta"
+                    readonly
+                  />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="feedbackMessage">Descrição detalhada</label>
+                <textarea
+                  id="feedbackMessage"
+                  class="form-textarea"
+                  name="mensagem"
+                  placeholder="Conte o que aconteceu, em qual aba ou comando estava e como reproduzir o problema..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="feedbackFileInput">Anexar diagnóstico (.txt, .log) ou captura de tela (opcional • até 5 MB)</label>
+                <div id="feedbackDropzone" class="file-dropzone">
+                  <div class="file-dropzone-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                    </svg>
+                  </div>
+                  <div class="file-dropzone-text">
+                    <strong>Clique para anexar arquivo de log ou print</strong>
+                    <span>Ou arraste e solte aqui (.txt, .log, .png, .jpg, .webp — máx. 5 MB)</span>
+                  </div>
+                  <input
+                    id="feedbackFileInput"
+                    class="file-input-hidden"
+                    type="file"
+                    name="attachment"
+                    accept=".txt,.log,.png,.jpg,.jpeg,.webp"
+                  />
+                </div>
+
+                <div id="feedbackFilePreview" class="file-preview" aria-live="polite">
+                  <div class="file-preview-meta">
+                    <span>📎</span>
+                    <span id="feedbackFileName" class="file-preview-name"></span>
+                    <span id="feedbackFileSize" class="file-preview-size"></span>
+                  </div>
+                  <button id="removeFeedbackFileBtn" class="icon-btn" type="button" aria-label="Remover arquivo anexado" title="Remover arquivo">
+                    ✕
+                  </button>
+                </div>
+              </div>
+
+              <div class="feedback-actions">
+                <button id="feedbackSubmitBtn" class="btn btn-primary" type="submit">
+                  🚀 Enviar Feedback
+                </button>
+                <button id="openGithubIssueBtn" class="btn btn-secondary" type="button">
+                  🐙 Abrir no GitHub Issues
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="feedback-guide-card reveal">
+            <div>
+              <div class="eyebrow" style="margin-bottom:10px;">Como gerar o arquivo de log</div>
+              <h3 style="margin-bottom:6px;">Exporte o diagnóstico em 3 cliques</h3>
+              <p style="margin:0;font-size:0.9rem;color:var(--text-muted);">
+                Se estiver reportando um erro no Windows, o relatório de diagnóstico traz todas as informações técnicas para corrigirmos rápido:
+              </p>
+            </div>
+
+            <ol class="diag-steps">
+              <li>
+                <span class="diag-step-num">1</span>
+                <span>Abra o NEXUS e clique em <strong>⚙ Configurações</strong> (ou botão direito no ícone da bandeja do Windows).</span>
+              </li>
+              <li>
+                <span class="diag-step-num">2</span>
+                <span>Acesse a aba <strong>✉️ E-mail &amp; Sistema</strong> no menu lateral.</span>
+              </li>
+              <li>
+                <span class="diag-step-num">3</span>
+                <span>Clique em <strong>🧪 Exportar Diagnóstico Completo (Beta)</strong>, salve o <code>.txt</code> e anexe ao lado usando o ícone de clipe.</span>
+              </li>
+            </ol>
+
+            <div class="privacy-callout">
+              <strong>🔒 Proteção automática de privacidade:</strong> antes de salvar o arquivo de diagnóstico, o NEXUS mascara automaticamente todas as chaves de API (OpenAI, Gemini, Groq, OpenRouter), tokens e endereços de e-mail.
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;padding-top:4px;border-top:1px solid var(--border);">
+              <span style="font-size:0.84rem;color:var(--text-muted);font-weight:600;">Links úteis da versão Beta:</span>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <a
+                  class="btn btn-secondary btn-sm"
+                  href="https://github.com/eliasmds/nexus-desktop/releases"
+                  data-config-href="releases-url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  📦 Notas de Versão (Releases)
+                </a>
+                <a
+                  class="btn btn-secondary btn-sm"
+                  href="https://github.com/eliasmds/nexus-desktop/issues/new"
+                  data-config-href="issues-url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  🐙 Acompanhar Issues
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <div class="eyebrow">Perguntas Frequentes</div>
+          <h2>Dúvidas comuns sobre o NEXUS Desktop.</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Por que o instalador da versão 1.6.1-beta tem ~635 MB?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                A partir da <strong>v1.6.1-beta</strong>, o instalador já traz embutido o modelo offline de reconhecimento de fala
+                <strong>Whisper <code>small</code></strong> (~464 MB), além de FFmpeg, yt-dlp e interface Qt 6. Assim você fala com
+                o NEXUS em português imediatamente após instalar, sem precisar baixar pacotes extras de transcrição depois.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>O que significa estar em versão Beta e como reportar erros ou sugerir melhorias?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Significa que o NEXUS já está funcional para uso diário, mas passa por ajustes finos de desempenho e compatibilidade
+                em diferentes PCs. Caso note qualquer falha ou queira sugerir um recurso, clique em
+                <strong>Configurações → E-mail &amp; Sistema → 🧪 Exportar Diagnóstico Completo (Beta)</strong> no programa e envie o
+                arquivo <code>.txt</code> gerado na seção <a href="#feedback" style="text-decoration:underline;color:var(--primary-bright);">Beta Feedback</a> aqui do site.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Preciso pagar assinatura ou ter chave de API para usar o NEXUS?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Não. O <strong>Modo Clássico</strong> (clima, lembretes, listas, gastos, tarefas, timers, controle do PC e mídia)
+                e a <strong>IA Local via Ollama</strong> não exigem chave paga nem assinatura. Caso prefira usar IA na nuvem,
+                você pode conectar sua própria chave gratuita ou paga do Google Gemini, Groq, OpenRouter ou OpenAI.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Meu notebook não tem placa de vídeo dedicada. O NEXUS funciona?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Sim! O NEXUS analisa o seu hardware automaticamente na primeira execução. Você pode usar o
+                <strong>Modo Clássico (0% GPU)</strong>, conectar uma <strong>IA na Nuvem</strong> (processamento remoto) ou rodar
+                modelos locais ultraleves direto no processador, como <code>qwen3:1.7b</code> e <code>llama3.2:1b</code>.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Como o NEXUS protege minhas senhas de e-mail e chaves de API?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Todas as chaves e senhas de aplicativo são criptografadas usando a proteção nativa do seu usuário no Windows
+                (<strong>Windows DPAPI</strong>). Além disso, o cliente de e-mail funciona estritamente em modo
+                <strong>somente-leitura</strong> (<code>BODY.PEEK</code>), sem marcar mensagens como lidas nem enviar e-mails.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Ele atrapalha quando estou jogando ou assistindo filmes em tela cheia?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Não. A Dynamic Island possui recolhimento automático e <strong>Modo Não Perturbe em Tela Cheia</strong>. E se você
+                usa IA local na GPU, a rotina <strong>Modo Jogo</strong> ou o botão <strong>Liberar GPU</strong> descarregam o modelo
+                da memória de vídeo em um clique.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>E se o Windows Defender SmartScreen mostrar um aviso ao abrir o instalador?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Isso acontece com instaladores independentes que ainda não acumularam histórico de reputação na Microsoft.
+                Quando aparecer “O Windows protegeu o computador”, clique em <strong>Mais informações</strong> e depois em
+                <strong>Executar assim mesmo</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Posso trocar o modo de IA, a voz ou o e-mail depois da instalação?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                Sim, a qualquer hora! Basta clicar no ícone de engrenagem (⚙) na Dynamic Island ou clicar com o botão direito no
+                ícone do NEXUS na bandeja do sistema e abrir as <strong>Configurações</strong> (ou reabrir o Assistente Inicial).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img
+          src="assets/img/nexus-island-128.png"
+          alt="NEXUS"
+          style="width:32px;height:32px;border-radius:50%;"
+        />
+        <div>
+          <strong>NEXUS Desktop</strong> <span class="version-pill" data-config="version-pill">v1.6.1-beta</span> <span class="beta-pill">BETA</span>
+          <div style="font-size:0.82rem;color:var(--text-muted);">
+            Assistente Pessoal &amp; Dynamic Island para Windows 10 e 11
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#conceito">Conceito</a>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#ia">IA Flexível</a>
+        <a href="#tutorial">Tutorial</a>
+        <a href="#comandos">Comandos</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/eliasmds/nexus-desktop" data-config-href="repo-url" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/eliasmds/nexus-desktop/releases" data-config-href="releases-url" target="_blank" rel="noopener noreferrer">Releases</a>
+      </div>
+
+      <div style="font-size:0.82rem;color:var(--text-muted);">
+        © <span data-config="release-date">2026</span> NEXUS Desktop • Feito para Windows
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Download (exibido quando downloadUrl ainda está vazio) -->
+  <div
+    id="downloadModal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="downloadModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-card">
+      <button id="closeDownloadModal" class="icon-btn modal-close" type="button" aria-label="Fechar aviso">
+        ✕
+      </button>
+      <div class="eyebrow" style="margin-bottom:12px;">Download em Preparação</div>
+      <h3 id="downloadModalTitle" style="font-size:1.4rem;">O instalador está sendo publicado!</h3>
+      <p style="color:var(--text-secondary);margin:0 0 14px;">
+        O arquivo <strong data-config="file-name">NEXUS-Setup-1.6.1-beta.exe</strong> (<span data-config="file-size">~635 MB</span>)
+        ainda não recebeu o link final de hospedagem. Assim que o upload for concluído, este botão iniciará o download direto.
+      </p>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin:0 0 18px;">
+        Enquanto isso, você pode explorar o <strong>tutorial de configuração</strong> e testar os comandos disponíveis na página.
+      </p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <button id="modalGoTutorialBtn" class="btn btn-primary" type="button">📘 Ver Tutorial de Instalação</button>
+        <button id="modalOkBtn" class="btn btn-secondary" type="button">Fechar</button>
+      </div>
+
+      <details class="owner-details">
+        <summary>Área do Administrador: como ativar o link de download</summary>
+        <p style="margin:8px 0 0;">
+          Abra o arquivo <code>js/download-config.js</code> e cole a URL direta do seu instalador no campo
+          <code>downloadUrl</code> (por exemplo, um link de Release do GitHub ou Cloudflare R2). Salve e publique novamente no GitHub Pages.
+        </p>
+      </details>
+    </div>
+  </div>
+
+  <!-- Toast de Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
