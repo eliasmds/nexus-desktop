@@ -1,6 +1,6 @@
 /* ==========================================================================
    NEXUS Desktop — Design System & Stylesheet
-   Fiel à identidade visual Dark Moderno / Claro Suave do NEXUS v1.6.2-beta
+   Fiel à identidade visual Dark Moderno / Claro Suave do NEXUS v1.6.3-beta
    ========================================================================== */
 
 :root {
@@ -1550,6 +1550,11 @@ h3 {
   border-color: var(--border-strong);
 }
 
+.feedback-type-option:focus-within {
+  border-color: var(--primary-bright);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
 .feedback-type-option.active {
   border-color: var(--primary-bright);
   background: var(--primary-soft);
@@ -1616,6 +1621,11 @@ h3 {
 .file-dropzone.dragover {
   background: var(--primary-soft);
   border-color: var(--primary-bright);
+}
+
+.file-dropzone:focus-within {
+  border-color: var(--primary-bright);
+  box-shadow: 0 0 0 3px var(--primary-soft);
 }
 
 .file-dropzone-icon {
@@ -2021,6 +2031,21 @@ h3 {
   .hero-ctas .btn {
     width: 100%;
   }
+}
+
+button:focus-visible,
+a:focus-visible,
+.btn:focus-visible,
+.island-tab:focus-visible,
+.stepper-tab:focus-visible,
+.filter-pill:focus-visible,
+.faq-trigger:focus-visible,
+.pill-action-btn:focus-visible,
+.nav-toggle:focus-visible,
+.theme-btn:focus-visible,
+.cmd-chip:focus-visible {
+  outline: 2px solid var(--primary-bright);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

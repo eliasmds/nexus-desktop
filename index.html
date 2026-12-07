@@ -6,7 +6,7 @@
   <title>NEXUS Desktop (Beta) — Assistente Pessoal para Windows</title>
   <meta
     name="description"
-    content="Conheça o NEXUS Desktop v1.6.2-beta: assistente pessoal para Windows 10 e 11 em formato Dynamic Island, com Whisper small offline incluso no instalador, atualizações automáticas em 1 clique, voz natural PT-BR, IA local (CUDA/Vulkan) ou na nuvem."
+    content="Conheça o NEXUS Desktop v1.6.3-beta: assistente pessoal para Windows 10 e 11 em formato Dynamic Island, com Whisper small offline incluso no instalador, atualizações automáticas com verificação SHA-256, voz natural PT-BR, IA local (CUDA/Vulkan) ou na nuvem."
   />
   <meta property="og:title" content="NEXUS Desktop (Beta) — Assistente Pessoal para Windows" />
   <meta
@@ -43,7 +43,7 @@
       <a href="#topo" class="brand" aria-label="NEXUS Desktop — Início">
         <img src="assets/img/nexus-island-128.png" alt="Logotipo NEXUS" />
         <span>NEXUS</span>
-        <span class="version-pill" data-config="version-pill">v1.6.2-beta</span>
+        <span class="version-pill" data-config="version-pill">v1.6.3-beta</span>
         <span class="beta-pill">BETA</span>
       </a>
 
@@ -102,7 +102,7 @@
         <div>
           <div class="eyebrow">
             <span class="eyebrow-dot"></span>
-            <span>FASE BETA PÚBLICA • Windows 10 &amp; 11 • Standalone • <span data-config="version-pill">v1.6.2-beta</span></span>
+            <span>FASE BETA PÚBLICA • Windows 10 &amp; 11 • Standalone • <span data-config="version-pill">v1.6.3-beta</span></span>
           </div>
           <h1>
             Seu Assistente Pessoal na
@@ -116,7 +116,7 @@
 
           <div class="hero-ctas">
             <button class="btn btn-primary btn-lg" type="button" data-download-trigger>
-              ⬇ Baixar NEXUS Beta (<span data-config="version-label">v1.6.2-beta</span>)
+              ⬇ Baixar NEXUS Beta (<span data-config="version-label">v1.6.3-beta</span>)
             </button>
             <a class="btn btn-secondary btn-lg" href="#tutorial">
               📘 Ver Tutorial de Uso
@@ -150,8 +150,8 @@
         <div class="island-stage" aria-label="Simulador interativo da Dynamic Island do NEXUS">
           <div class="win-topbar">
             <div class="win-dots"><span></span><span></span><span></span></div>
-            <span>Prévia Interativa • NEXUS <span data-config="version-pill">v1.6.2-beta</span> • Windows 11</span>
-            <button id="toggleIslandBtn" class="pill-action-btn" type="button">Recolher</button>
+            <span>Prévia Interativa • NEXUS <span data-config="version-pill">v1.6.3-beta</span> • Windows 11</span>
+            <button id="toggleIslandBtn" class="pill-action-btn" type="button" aria-expanded="true" aria-controls="islandDrawer">Recolher</button>
           </div>
 
           <div class="island-wrapper">
@@ -171,18 +171,18 @@
 
             <div id="islandDrawer" class="island-drawer">
               <div class="island-tabs" role="tablist" aria-label="Abas da Dynamic Island">
-                <button class="island-tab active" type="button" role="tab" data-island-tab="voice">🎙 Voz</button>
-                <button class="island-tab" type="button" role="tab" data-island-tab="weather">⛅ Clima</button>
-                <button class="island-tab" type="button" role="tab" data-island-tab="news">📰 Notícias</button>
-                <button class="island-tab" type="button" role="tab" data-island-tab="today">⏰ Hoje</button>
-                <button class="island-tab" type="button" role="tab" data-island-tab="prod">📋 Dia</button>
-                <button class="island-tab" type="button" role="tab" data-island-tab="pc">💻 PC</button>
-                <button class="island-tab" type="button" role="tab" data-island-tab="focus">⏱ Foco</button>
-                <button class="island-tab" type="button" role="tab" data-island-tab="tools">🧰 Extras</button>
+                <button class="island-tab active" type="button" role="tab" aria-selected="true" data-island-tab="voice">🎙 Voz</button>
+                <button class="island-tab" type="button" role="tab" aria-selected="false" data-island-tab="weather">⛅ Clima</button>
+                <button class="island-tab" type="button" role="tab" aria-selected="false" data-island-tab="news">📰 Notícias</button>
+                <button class="island-tab" type="button" role="tab" aria-selected="false" data-island-tab="today">⏰ Hoje</button>
+                <button class="island-tab" type="button" role="tab" aria-selected="false" data-island-tab="prod">📋 Dia</button>
+                <button class="island-tab" type="button" role="tab" aria-selected="false" data-island-tab="pc">💻 PC</button>
+                <button class="island-tab" type="button" role="tab" aria-selected="false" data-island-tab="focus">⏱ Foco</button>
+                <button class="island-tab" type="button" role="tab" aria-selected="false" data-island-tab="tools">🧰 Extras</button>
               </div>
 
               <!-- Tab: Voz -->
-              <div class="island-panel active" data-island-panel="voice">
+              <div class="island-panel active" role="tabpanel" data-island-panel="voice">
                 <div class="island-card-box">
                   <div class="island-tag">Atendimento por Voz ou Texto • PT-BR</div>
                   <div id="demoUserBubble" class="chat-bubble chat-user">
@@ -199,7 +199,7 @@
               </div>
 
               <!-- Tab: Clima -->
-              <div class="island-panel" data-island-panel="weather">
+              <div class="island-panel" role="tabpanel" data-island-panel="weather">
                 <div class="island-card-box">
                   <div class="island-tag">Clima em Tempo Real • Detecção Automática</div>
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
@@ -217,7 +217,7 @@
               </div>
 
               <!-- Tab: Notícias -->
-              <div class="island-panel" data-island-panel="news">
+              <div class="island-panel" role="tabpanel" data-island-panel="news">
                 <div class="island-card-box">
                   <div class="island-tag">Briefing de Notícias • Filtro por Assunto</div>
                   <div class="island-list">
@@ -229,7 +229,7 @@
               </div>
 
               <!-- Tab: Hoje -->
-              <div class="island-panel" data-island-panel="today">
+              <div class="island-panel" role="tabpanel" data-island-panel="today">
                 <div class="island-card-box">
                   <div class="island-tag">Resumo do Dia &amp; Lembretes Ativos</div>
                   <div class="island-list">
@@ -241,7 +241,7 @@
               </div>
 
               <!-- Tab: Dia -->
-              <div class="island-panel" data-island-panel="prod">
+              <div class="island-panel" role="tabpanel" data-island-panel="prod">
                 <div class="island-card-box">
                   <div class="island-tag">E-mails (Somente Leitura) • Tarefas • Contas</div>
                   <div class="island-list">
@@ -253,7 +253,7 @@
               </div>
 
               <!-- Tab: PC -->
-              <div class="island-panel" data-island-panel="pc">
+              <div class="island-panel" role="tabpanel" data-island-panel="pc">
                 <div class="island-card-box">
                   <div class="island-tag">Monitor do Computador • Windows</div>
                   <div class="mini-stats-grid">
@@ -266,7 +266,7 @@
               </div>
 
               <!-- Tab: Foco -->
-              <div class="island-panel" data-island-panel="focus">
+              <div class="island-panel" role="tabpanel" data-island-panel="focus">
                 <div class="island-card-box">
                   <div class="island-tag">Timer, Pomodoro &amp; Hidratação</div>
                   <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -284,7 +284,7 @@
               </div>
 
               <!-- Tab: Extras -->
-              <div class="island-panel" data-island-panel="tools">
+              <div class="island-panel" role="tabpanel" data-island-panel="tools">
                 <div class="island-card-box">
                   <div class="island-tag">Rotinas em 1 Clique • Mídia • Utilitários</div>
                   <div class="routine-row">
@@ -660,7 +660,7 @@
             <div class="step-num">1</div>
             <h3>Baixe o Instalador Beta</h3>
             <p>
-              Faça o download do <code data-config="file-name">NEXUS-Setup-1.6.2-beta.exe</code> (<span data-config="file-size">~635 MB</span>)
+              Faça o download do <code data-config="file-name">NEXUS-Setup-1.6.3-beta.exe</code> (<span data-config="file-size">~657 MB</span>)
               via GitHub Releases diretamente nesta página. Ele já inclui o Whisper <code>small</code> offline, FFmpeg e yt-dlp.
             </p>
           </article>
@@ -697,26 +697,26 @@
           </div>
 
           <div class="stepper-nav" role="tablist" aria-label="Etapas do Assistente Inicial">
-            <button class="stepper-tab active" type="button" data-step-target="1">
+            <button class="stepper-tab active" type="button" role="tab" aria-selected="true" data-step-target="1">
               <span>Etapa 1</span>
               <strong>Nome &amp; Tema</strong>
             </button>
-            <button class="stepper-tab" type="button" data-step-target="2">
+            <button class="stepper-tab" type="button" role="tab" aria-selected="false" data-step-target="2">
               <span>Etapa 2</span>
               <strong>Áudio &amp; Voz</strong>
             </button>
-            <button class="stepper-tab" type="button" data-step-target="3">
+            <button class="stepper-tab" type="button" role="tab" aria-selected="false" data-step-target="3">
               <span>Etapa 3</span>
               <strong>Hardware &amp; IA</strong>
             </button>
-            <button class="stepper-tab" type="button" data-step-target="4">
+            <button class="stepper-tab" type="button" role="tab" aria-selected="false" data-step-target="4">
               <span>Etapa 4</span>
               <strong>Clima &amp; E-mail</strong>
             </button>
           </div>
 
           <!-- Step 1 -->
-          <div class="stepper-panel active" data-step-panel="1">
+          <div class="stepper-panel active" role="tabpanel" data-step-panel="1">
             <div>
               <h3>Passo 1: Identidade, Aparência e Inicialização</h3>
               <p style="color:var(--text-secondary);">
@@ -738,7 +738,7 @@
           </div>
 
           <!-- Step 2 -->
-          <div class="stepper-panel" data-step-panel="2">
+          <div class="stepper-panel" role="tabpanel" data-step-panel="2">
             <div>
               <h3>Passo 2: Microfone, Saída de Áudio e Voz do NEXUS</h3>
               <p style="color:var(--text-secondary);">
@@ -761,7 +761,7 @@
           </div>
 
           <!-- Step 3 -->
-          <div class="stepper-panel" data-step-panel="3">
+          <div class="stepper-panel" role="tabpanel" data-step-panel="3">
             <div>
               <h3>Passo 3: Diagnóstico do PC &amp; Escolha da Inteligência Artificial</h3>
               <p style="color:var(--text-secondary);">
@@ -782,7 +782,7 @@
           </div>
 
           <!-- Step 4 -->
-          <div class="stepper-panel" data-step-panel="4">
+          <div class="stepper-panel" role="tabpanel" data-step-panel="4">
             <div>
               <h3>Passo 4: Clima, Notícias e E-mail Somente-Leitura (Opcional)</h3>
               <p style="color:var(--text-secondary);">
@@ -855,13 +855,13 @@
 
         <div class="commands-controls reveal">
           <div class="filter-pills" role="group" aria-label="Filtrar comandos por categoria">
-            <button class="filter-pill active" type="button" data-cmd-filter="all">Todos</button>
-            <button class="filter-pill" type="button" data-cmd-filter="info">Hora &amp; Clima</button>
-            <button class="filter-pill" type="button" data-cmd-filter="lembretes">Lembretes</button>
-            <button class="filter-pill" type="button" data-cmd-filter="financas">Compras &amp; Finanças</button>
-            <button class="filter-pill" type="button" data-cmd-filter="sistema">PC &amp; Mídia</button>
-            <button class="filter-pill" type="button" data-cmd-filter="web">Web &amp; Extras</button>
-            <button class="filter-pill" type="button" data-cmd-filter="ia">IA &amp; Visão</button>
+            <button class="filter-pill active" type="button" aria-pressed="true" data-cmd-filter="all">Todos</button>
+            <button class="filter-pill" type="button" aria-pressed="false" data-cmd-filter="info">Hora &amp; Clima</button>
+            <button class="filter-pill" type="button" aria-pressed="false" data-cmd-filter="lembretes">Lembretes</button>
+            <button class="filter-pill" type="button" aria-pressed="false" data-cmd-filter="financas">Compras &amp; Finanças</button>
+            <button class="filter-pill" type="button" aria-pressed="false" data-cmd-filter="sistema">PC &amp; Mídia</button>
+            <button class="filter-pill" type="button" aria-pressed="false" data-cmd-filter="web">Web &amp; Extras</button>
+            <button class="filter-pill" type="button" aria-pressed="false" data-cmd-filter="ia">IA &amp; Visão</button>
           </div>
           <input
             id="commandSearch"
@@ -990,14 +990,14 @@
         <div class="download-box reveal">
           <div>
             <div id="downloadStatusBanner" class="status-banner ready">
-              ✓ Download direto disponível para Windows (<span data-config="version-label">v1.6.2-beta</span> • GitHub Releases)
+              ✓ Download direto disponível para Windows (<span data-config="version-label">v1.6.3-beta</span> • GitHub Releases)
             </div>
             <h2 style="margin-bottom:10px;">
               Baixe o NEXUS Desktop para Windows <span class="beta-pill">BETA</span>
             </h2>
             <p class="lead">
-              Tenha a Dynamic Island inteligente no seu Windows 10 ou 11 em poucos minutos. A partir da
-              <strong>v1.6.2-beta</strong>, o próprio aplicativo verifica e instala novas atualizações em 1 clique preservando seus dados em <code>%LOCALAPPDATA%\NEXUS</code>, e já inclui o <strong>Whisper <code>small</code></strong> offline, FFmpeg e yt-dlp.
+              Tenha a Dynamic Island inteligente no seu Windows 10 ou 11 em poucos minutos. Na
+              <strong>v1.6.3-beta</strong>, o próprio aplicativo verifica novas atualizações com <strong>integridade SHA-256</strong> em 1 clique preservando seus dados em <code>%LOCALAPPDATA%\NEXUS</code>, e já inclui o <strong>Whisper <code>small</code></strong> offline, FFmpeg e yt-dlp standalone.
             </p>
 
             <div class="beta-banner">
@@ -1010,15 +1010,15 @@
             <div class="download-meta-grid">
               <div class="meta-pill">
                 <span>Versão Atual</span>
-                <strong data-config="version-label">v1.6.2-beta</strong>
+                <strong data-config="version-label">v1.6.3-beta</strong>
               </div>
               <div class="meta-pill">
                 <span>Arquivo</span>
-                <strong data-config="file-name">NEXUS-Setup-1.6.2-beta.exe</strong>
+                <strong data-config="file-name">NEXUS-Setup-1.6.3-beta.exe</strong>
               </div>
               <div class="meta-pill">
                 <span>Tamanho do Instalador</span>
-                <strong data-config="file-size">~635 MB</strong>
+                <strong data-config="file-size">~657 MB</strong>
               </div>
               <div class="meta-pill">
                 <span>Compatibilidade</span>
@@ -1028,7 +1028,7 @@
 
             <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
               <button class="btn btn-primary btn-lg" type="button" data-download-trigger>
-                ⬇ Baixar Instalador Beta (<span data-config="file-name">NEXUS-Setup-1.6.2-beta.exe</span>)
+                ⬇ Baixar Instalador Beta (<span data-config="file-name">NEXUS-Setup-1.6.3-beta.exe</span>)
               </button>
               <a
                 class="btn btn-secondary"
@@ -1152,8 +1152,7 @@
                     class="form-input"
                     type="text"
                     name="versao"
-                    value="v1.6.2-beta"
-                    readonly
+                    value="v1.6.3-beta"
                   />
                 </div>
               </div>
@@ -1229,7 +1228,7 @@
               </li>
               <li>
                 <span class="diag-step-num">2</span>
-                <span>Acesse a aba <strong>✉️ E-mail &amp; Sistema</strong> no menu lateral.</span>
+                <span>Acesse a aba <strong>✉️ E-mail &amp; Sistema</strong> na barra superior de abas.</span>
               </li>
               <li>
                 <span class="diag-step-num">3</span>
@@ -1255,8 +1254,8 @@
                 </a>
                 <a
                   class="btn btn-secondary btn-sm"
-                  href="https://github.com/eliasmds/nexus-desktop/issues/new"
-                  data-config-href="issues-url"
+                  href="https://github.com/eliasmds/nexus-desktop/issues"
+                  data-config-href="issues-list-url"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -1285,14 +1284,14 @@
             </button>
             <div class="faq-panel">
               <div class="faq-panel-inner">
-                A partir da <strong>v1.6.2-beta</strong>, o NEXUS verifica novas versões automaticamente no GitHub Releases ao iniciar (e também manualmente pelo menu da bandeja em <strong>🔄 Verificar atualizações</strong> ou em <strong>Configurações → E-mail &amp; Sistema</strong>). Quando houver atualização, você vê as notas da versão e pode baixar e instalar em 1 clique preservando todas as suas configurações, lembretes e chaves.
+                O NEXUS verifica novas versões automaticamente no GitHub Releases ao iniciar (e também manualmente pelo menu da bandeja em <strong>🔄 Verificar atualizações</strong> ou em <strong>Configurações → E-mail &amp; Sistema</strong>). Quando houver atualização, você vê as notas da versão e o app baixa com validação de integridade <strong>SHA-256</strong> e instala em 1 clique preservando todas as suas configurações, lembretes e chaves.
               </div>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>Por que o instalador da versão 1.6.2-beta tem ~635 MB?</span>
+              <span>Por que o instalador da versão <span data-config="version-label">v1.6.3-beta</span> tem <span data-config="file-size">~657 MB</span>?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-panel">
@@ -1416,7 +1415,7 @@
           style="width:32px;height:32px;border-radius:50%;"
         />
         <div>
-          <strong>NEXUS Desktop</strong> <span class="version-pill" data-config="version-pill">v1.6.2-beta</span> <span class="beta-pill">BETA</span>
+          <strong>NEXUS Desktop</strong> <span class="version-pill" data-config="version-pill">v1.6.3-beta</span> <span class="beta-pill">BETA</span>
           <div style="font-size:0.82rem;color:var(--text-muted);">
             Assistente Pessoal &amp; Dynamic Island para Windows 10 e 11
           </div>
@@ -1457,7 +1456,7 @@
       <div class="eyebrow" style="margin-bottom:12px;">Download em Preparação</div>
       <h3 id="downloadModalTitle" style="font-size:1.4rem;">O instalador está sendo publicado!</h3>
       <p style="color:var(--text-secondary);margin:0 0 14px;">
-        O arquivo <strong data-config="file-name">NEXUS-Setup-1.6.2-beta.exe</strong> (<span data-config="file-size">~635 MB</span>)
+        O arquivo <strong data-config="file-name">NEXUS-Setup-1.6.3-beta.exe</strong> (<span data-config="file-size">~657 MB</span>)
         ainda não recebeu o link final de hospedagem. Assim que o upload for concluído, este botão iniciará o download direto.
       </p>
       <p style="color:var(--text-muted);font-size:0.9rem;margin:0 0 18px;">

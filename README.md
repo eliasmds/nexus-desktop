@@ -6,13 +6,13 @@
 
 **Assistente Pessoal inteligente em formato Dynamic Island para Windows 10 e Windows 11 (64-bit)**
 
-[![Versão](https://img.shields.io/badge/versão-v1.6.2--beta-0ea5e9?style=for-the-badge)](https://github.com/eliasmds/nexus-desktop/releases/tag/v1.6.2-beta)
+[![Versão](https://img.shields.io/badge/versão-v1.6.3--beta-0ea5e9?style=for-the-badge)](https://github.com/eliasmds/nexus-desktop/releases/tag/v1.6.3-beta)
 [![Status](https://img.shields.io/badge/fase-Beta%20Pública-f59e0b?style=for-the-badge)](https://github.com/eliasmds/nexus-desktop/releases)
 [![Plataforma](https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0284c7?style=for-the-badge)](https://eliasmds.github.io/nexus-desktop/#download)
 
 ### 🌐 [Acessar Site Oficial e Tutorial Interativo →](https://eliasmds.github.io/nexus-desktop/)
 
-[⬇️ Baixar v1.6.2-beta (.exe)](https://github.com/eliasmds/nexus-desktop/releases/download/v1.6.2-beta/NEXUS-Setup-1.6.2-beta.exe) • [📦 Ver Todas as Releases](https://github.com/eliasmds/nexus-desktop/releases) • [💬 Enviar Sugestão / Bug com Log](https://eliasmds.github.io/nexus-desktop/#feedback) • [🐙 GitHub Issues](https://github.com/eliasmds/nexus-desktop/issues)
+[⬇️ Baixar v1.6.3-beta (.exe)](https://github.com/eliasmds/nexus-desktop/releases/download/v1.6.3-beta/NEXUS-Setup-1.6.3-beta.exe) • [📦 Ver Todas as Releases](https://github.com/eliasmds/nexus-desktop/releases) • [💬 Enviar Sugestão / Bug com Log](https://eliasmds.github.io/nexus-desktop/#feedback) • [🐙 GitHub Issues](https://github.com/eliasmds/nexus-desktop/issues)
 
 </div>
 
@@ -27,9 +27,10 @@ O **NEXUS Desktop** transforma a borda superior da tela do Windows em uma **Dyna
 
 ---
 
-## ✨ Destaques da versão `v1.6.2-beta`
+## ✨ Destaques da versão `v1.6.3-beta`
 
-- **🔄 Atualizações Automáticas em 1 Clique (GitHub Releases):** verificação automática ao iniciar o NEXUS (e manual pela bandeja do sistema ou *Configurações → E-mail & Sistema*), exibindo notas da versão, barra de progresso em MB/% e atualização segura que fecha/reabre o app preservando todos os dados em `%LOCALAPPDATA%\NEXUS`.
+- **🔄 Atualizações Automáticas com Verificação SHA-256:** verificação automática ao iniciar o NEXUS (e manual pela bandeja do sistema ou *Configurações → E-mail & Sistema*), com barra de progresso em MB/%, validação de integridade SHA-256 via `SHA256SUMS.txt` e atualização segura preservando `%LOCALAPPDATA%\NEXUS`.
+- **🛡️ Auditoria de Segurança & Estabilidade:** TLS IMAP validado, proteção de URLs contra SSRF, chave Gemini enviada via cabeçalho HTTP, `yt-dlp` standalone corrigido para downloads do YouTube em qualquer PC Windows, correções de memória/SQLite, capas de mídia no Spotify/VLC e melhorias em voz/barge-in, microfone/atalho ao vivo, lembretes, abertura de apps e modo `--settings`.
 - **🎙️ Whisper `small` offline já embutido no instalador:** transcrição em português pronta logo após instalar, sem precisar baixar pacotes de reconhecimento de voz à parte (com opção `base` ou `tiny` para máquinas mais leves).
 - **⚙️ 4 Perfis Automáticos de Hardware & Economia na Bateria:** analisa CPU, suporte AVX2, RAM, disco e GPU para recomendar entre *Perfil Ultra-Leve*, *Notebook Leve*, *Intermediário* ou *Completo*, limitando threads do Whisper e liberando modelos ociosos quando fora da tomada.
 - **🎮 Aceleração Vulkan automática para GPUs AMD & Intel:** suporte otimizado no Ollama para placas AMD/Intel via Vulkan (além de CUDA em placas NVIDIA), Flash Attention e cache KV ajustado.
@@ -67,7 +68,7 @@ Você escolhe como o NEXUS opera — e pode alternar a qualquer momento:
 
 ## ⬇️ Instalação e Requisitos (Beta)
 
-1. Baixe o instalador único **[`NEXUS-Setup-1.6.2-beta.exe`](https://github.com/eliasmds/nexus-desktop/releases/download/v1.6.2-beta/NEXUS-Setup-1.6.2-beta.exe)** (~635 MB).
+1. Baixe o instalador único **[`NEXUS-Setup-1.6.3-beta.exe`](https://github.com/eliasmds/nexus-desktop/releases/download/v1.6.3-beta/NEXUS-Setup-1.6.3-beta.exe)** (~657 MB).
 2. Execute o instalador. Caso apareça o aviso do **Windows SmartScreen** (*"O Windows protegeu o computador"* — comum em builds Beta independentes), clique em **Mais informações → Executar assim mesmo**.
 3. Conclua o **Assistente Inicial em 4 etapas** (Nome & Tema, Áudio & Voz, Hardware & IA, Clima & E-mail).
 

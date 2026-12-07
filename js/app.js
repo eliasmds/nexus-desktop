@@ -2,16 +2,17 @@
   "use strict";
 
   var cfg = window.NEXUS_CONFIG || {
-    version: "1.6.2-beta",
+    version: "1.6.3-beta",
     channel: "beta",
-    fileName: "NEXUS-Setup-1.6.2-beta.exe",
-    fileSize: "~635 MB",
+    fileName: "NEXUS-Setup-1.6.3-beta.exe",
+    fileSize: "~657 MB",
     requirementsShort: "Windows 10 / 11 (64-bit)",
     releaseDate: "2026",
-    downloadUrl: "https://github.com/eliasmds/nexus-desktop/releases/download/v1.6.2-beta/NEXUS-Setup-1.6.2-beta.exe",
+    downloadUrl: "https://github.com/eliasmds/nexus-desktop/releases/download/v1.6.3-beta/NEXUS-Setup-1.6.3-beta.exe",
     githubRepoUrl: "https://github.com/eliasmds/nexus-desktop",
     releasesUrl: "https://github.com/eliasmds/nexus-desktop/releases",
     issuesUrl: "https://github.com/eliasmds/nexus-desktop/issues/new",
+    issuesListUrl: "https://github.com/eliasmds/nexus-desktop/issues",
     siteUrl: "https://eliasmds.github.io/nexus-desktop/",
     feedbackEndpoint: "https://formsubmit.co/721654125199b3b84f2238992d0ec9ca"
   };
@@ -24,7 +25,7 @@
   }
 
   function hydrateConfigBindings() {
-    var version = cfg.version || "1.6.2-beta";
+    var version = cfg.version || "1.6.3-beta";
     var versionPill = version.indexOf("v") === 0 ? version : "v" + version;
 
     document.querySelectorAll('[data-config="version-pill"]').forEach(function (el) {
@@ -34,10 +35,10 @@
       el.textContent = versionPill;
     });
     document.querySelectorAll('[data-config="file-name"]').forEach(function (el) {
-      el.textContent = cfg.fileName || "NEXUS-Setup-1.6.2-beta.exe";
+      el.textContent = cfg.fileName || "NEXUS-Setup-1.6.3-beta.exe";
     });
     document.querySelectorAll('[data-config="file-size"]').forEach(function (el) {
-      el.textContent = cfg.fileSize || "~635 MB";
+      el.textContent = cfg.fileSize || "~657 MB";
     });
     document.querySelectorAll('[data-config="requirements"]').forEach(function (el) {
       el.textContent = cfg.requirementsShort || "Windows 10 / 11 (64-bit)";
@@ -49,7 +50,8 @@
     var hrefMap = {
       "repo-url": cfg.githubRepoUrl,
       "releases-url": cfg.releasesUrl,
-      "issues-url": cfg.issuesUrl
+      "issues-url": cfg.issuesUrl,
+      "issues-list-url": cfg.issuesListUrl || "https://github.com/eliasmds/nexus-desktop/issues"
     };
     document.querySelectorAll("[data-config-href]").forEach(function (el) {
       var key = el.getAttribute("data-config-href");
@@ -133,16 +135,31 @@
     var mobileMenu = document.getElementById("mobileMenu");
 
     if (toggle && mobileMenu) {
+      function closeMobileMenu() {
+        mobileMenu.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+
       toggle.addEventListener("click", function () {
         var isOpen = mobileMenu.classList.toggle("open");
         toggle.setAttribute("aria-expanded", String(isOpen));
       });
 
       mobileMenu.querySelectorAll("a, button").forEach(function (item) {
-        item.addEventListener("click", function () {
-          mobileMenu.classList.remove("open");
-          toggle.setAttribute("aria-expanded", "false");
-        });
+        item.addEventListener("click", closeMobileMenu);
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 768 && mobileMenu.classList.contains("open")) {
+          closeMobileMenu();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && mobileMenu.classList.contains("open")) {
+          closeMobileMenu();
+          toggle.focus();
+        }
       });
     }
 
@@ -181,16 +198,34 @@
     var okBtn = document.getElementById("modalOkBtn");
     var tutorialBtn = document.getElementById("modalGoTutorialBtn");
 
+    var lastFocusedEl = null;
+
+    function getModalFocusable() {
+      if (!modal) return [];
+      return Array.prototype.slice.call(
+        modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      );
+    }
+
     function openModal() {
       if (!modal) return;
+      lastFocusedEl = document.activeElement;
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
+      var focusables = getModalFocusable();
+      if (focusables.length && typeof focusables[0].focus === "function") {
+        focusables[0].focus();
+      }
     }
 
     function closeModal() {
-      if (!modal) return;
+      if (!modal || !modal.classList.contains("open")) return;
       modal.classList.remove("open");
       modal.setAttribute("aria-hidden", "true");
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus();
+      }
+      lastFocusedEl = null;
     }
 
     function handleDownloadClick() {
@@ -198,7 +233,7 @@
       if (isValidDownloadUrl(url)) {
         var link = document.createElement("a");
         link.href = url;
-        link.setAttribute("download", cfg.fileName || "NEXUS-Setup-1.6.2-beta.exe");
+        link.setAttribute("download", cfg.fileName || "NEXUS-Setup-1.6.3-beta.exe");
         link.rel = "noopener noreferrer";
         document.body.appendChild(link);
         link.click();
@@ -230,7 +265,24 @@
     }
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeModal();
+      if (!modal || !modal.classList.contains("open")) return;
+      if (e.key === "Escape") {
+        closeModal();
+        return;
+      }
+      if (e.key === "Tab") {
+        var focusables = getModalFocusable();
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
   }
 
@@ -251,14 +303,19 @@
 
     function activateTab(tabKey) {
       tabButtons.forEach(function (btn) {
-        btn.classList.toggle("active", btn.getAttribute("data-island-tab") === tabKey);
+        var active = btn.getAttribute("data-island-tab") === tabKey;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
       });
       panels.forEach(function (panel) {
         panel.classList.toggle("active", panel.getAttribute("data-island-panel") === tabKey);
       });
       if (drawer && drawer.classList.contains("collapsed")) {
         drawer.classList.remove("collapsed");
-        if (toggleBtn) toggleBtn.textContent = "Recolher";
+        if (toggleBtn) {
+          toggleBtn.textContent = "Recolher";
+          toggleBtn.setAttribute("aria-expanded", "true");
+        }
       }
     }
 
@@ -272,6 +329,7 @@
       toggleBtn.addEventListener("click", function () {
         var collapsed = drawer.classList.toggle("collapsed");
         toggleBtn.textContent = collapsed ? "Expandir" : "Recolher";
+        toggleBtn.setAttribute("aria-expanded", String(!collapsed));
       });
     }
 
@@ -285,8 +343,8 @@
         bot: "👁️ Captura analisada! Este erro indica porta em uso — feche o processo anterior ou altere para a porta 8081."
       },
       {
-        user: "“Nexus, inicia um pomodoro e coloca volume em 40”",
-        bot: "⏱️ Volume ajustado para <strong>40%</strong> e timer Pomodoro de <strong>25 minutos</strong> iniciado!"
+        user: "“Ok, Nexus, ativar modo trabalho”",
+        bot: "💼 Modo Trabalho ativado! Silenciei notificações e iniciei seu bloco de foco de <strong>25 minutos</strong>."
       },
       {
         user: "“Ok, Nexus, me lembra todo dia às 8h de tomar vitamina”",
@@ -352,7 +410,9 @@
     function renderStep(step) {
       currentStep = Math.max(1, Math.min(totalSteps, step));
       tabs.forEach(function (tab) {
-        tab.classList.toggle("active", Number(tab.getAttribute("data-step-target")) === currentStep);
+        var active = Number(tab.getAttribute("data-step-target")) === currentStep;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
       });
       panels.forEach(function (panel) {
         panel.classList.toggle("active", Number(panel.getAttribute("data-step-panel")) === currentStep);
@@ -407,7 +467,9 @@
       btn.addEventListener("click", function () {
         activeFilter = btn.getAttribute("data-cmd-filter") || "all";
         filterBtns.forEach(function (b) {
-          b.classList.toggle("active", b === btn);
+          var active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
         });
         applyFilters();
       });
@@ -465,6 +527,14 @@
         }
       });
     });
+
+    window.addEventListener("resize", function () {
+      items.forEach(function (item) {
+        if (!item.classList.contains("open")) return;
+        var panel = item.querySelector(".faq-panel");
+        if (panel) panel.style.maxHeight = panel.scrollHeight + "px";
+      });
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -506,6 +576,15 @@
         nextHidden.value = cfg.siteUrl.replace(/\/?$/, "/") + "?feedback=sent#feedback";
       }
     }
+
+    var submitBtnDefaultText = submitBtn ? submitBtn.textContent : "Enviar Feedback";
+
+    window.addEventListener("pageshow", function () {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitBtnDefaultText;
+      }
+    });
 
     function setAlert(kind, htmlMsg) {
       if (!statusBanner) return;
@@ -624,12 +703,24 @@
         var files = e.dataTransfer && e.dataTransfer.files;
         if (!files || !files.length) return;
         var file = files[0];
-        if (!validateAndShowFile(file)) return;
+        var attached = false;
         try {
           var dt = new DataTransfer();
           dt.items.add(file);
           fileInput.files = dt.files;
-        } catch (_) {}
+          attached = Boolean(fileInput.files && fileInput.files.length > 0);
+        } catch (_) {
+          attached = false;
+        }
+        if (!attached) {
+          clearSelectedFile();
+          setAlert(
+            "info",
+            "Seu navegador não permitiu anexar por arrastar e soltar. Clique na área acima para selecionar o arquivo."
+          );
+          return;
+        }
+        validateAndShowFile(fileInput.files[0]);
       });
     }
 
@@ -642,13 +733,31 @@
 
       if (window.location.protocol === "file:") {
         e.preventDefault();
-        var onlineUrl = isValidDownloadUrl(cfg.siteUrl) ? cfg.siteUrl + "#feedback" : "GitHub Pages";
-        setAlert(
-          "info",
-          "Você está visualizando o arquivo localmente (<code>file://</code>). O envio direto com anexo funciona no site publicado (<a href=\"" +
-            onlineUrl +
-            "\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">abrir versão online</a>) — ou clique em <strong>Abrir no GitHub Issues</strong> ao lado."
-        );
+        if (statusBanner) {
+          statusBanner.className = "feedback-alert visible info";
+          statusBanner.textContent = "";
+          statusBanner.appendChild(document.createTextNode("Você está visualizando o arquivo localmente ("));
+          var codeEl = document.createElement("code");
+          codeEl.textContent = "file://";
+          statusBanner.appendChild(codeEl);
+          statusBanner.appendChild(document.createTextNode("). O envio direto com anexo funciona no site publicado ("));
+          if (isValidDownloadUrl(cfg.siteUrl)) {
+            var onlineLink = document.createElement("a");
+            onlineLink.href = cfg.siteUrl.trim().replace(/\/?$/, "/") + "#feedback";
+            onlineLink.target = "_blank";
+            onlineLink.rel = "noopener noreferrer";
+            onlineLink.style.textDecoration = "underline";
+            onlineLink.textContent = "abrir versão online";
+            statusBanner.appendChild(onlineLink);
+          } else {
+            statusBanner.appendChild(document.createTextNode("GitHub Pages"));
+          }
+          statusBanner.appendChild(document.createTextNode(") — ou clique em "));
+          var strongEl = document.createElement("strong");
+          strongEl.textContent = "Abrir no GitHub Issues";
+          statusBanner.appendChild(strongEl);
+          statusBanner.appendChild(document.createTextNode(" ao lado."));
+        }
         return;
       }
 
@@ -669,7 +778,7 @@
           : "https://github.com/eliasmds/nexus-desktop/issues/new";
         var tipo = getSelectedType();
         var title = titleInput ? titleInput.value.trim() : "";
-        var ver = versionInput ? versionInput.value.trim() : "v1.6.2-beta";
+        var ver = versionInput ? versionInput.value.trim() : "v1.6.3-beta";
         var msg = messageInput ? messageInput.value.trim() : "";
         var selectedFile = fileInput && fileInput.files && fileInput.files[0];
 
